@@ -1,1 +1,1 @@
-<img src="usportspy.png" alt="USPORTSPY Logo" style="width: 100px; height: auto; margin-left: 10px; align-self: flex-end;">
+<img src="usportspy.png" alt="USPORTSPY Logo" style="width: 50px; height: auto; margin-left: 10px; align-self: flex-end;">
