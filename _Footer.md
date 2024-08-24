@@ -1,1 +1,0 @@
-Preliminary text for footer

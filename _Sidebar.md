@@ -1,1 +1,1 @@
-Preliminary setup for documentation
+<img src="usportspy.png" alt="USPORTSPY Logo" style="width: 100px; height: auto; margin-left: 10px; align-self: flex-end;">
