@@ -21,10 +21,6 @@ from usportspy import fb_get_schedule
 # Get the schedule for male Football
 schedule_male = fb_get_schedule("MALE")
 print(schedule_male.head())
-
-# Get the schedule for female Football (returns empty DataFrame as currently only male data is available)
-schedule_female = fb_get_schedule("FEMALE")
-print(schedule_female.head())
 ```
 
 ### `fb_get_returns`
@@ -45,10 +41,6 @@ from usportspy import fb_get_returns
 # Get returns data for male Football for seasons 2019 and 2021
 returns_data = fb_get_returns("MALE", [2019, 2021])
 print(returns_data.head())
-
-# Get returns data for female Football (returns empty DataFrame as currently only male data is available)
-returns_data_female = fb_get_returns("FEMALE", [2019, 2021])
-print(returns_data_female.head())
 ```
 
 ### `fb_get_offence`
@@ -69,10 +61,6 @@ from usportspy import fb_get_offence
 # Get offence data for male Football for seasons 2019 and 2021
 offence_data = fb_get_offence("MALE", [2019, 2021])
 print(offence_data.head())
-
-# Get offence data for female Football (returns empty DataFrame as currently only male data is available)
-offence_data_female = fb_get_offence("FEMALE", [2019, 2021])
-print(offence_data_female.head())
 ```
 
 ### `fb_get_defence`
@@ -93,10 +81,6 @@ from usportspy import fb_get_defence
 # Get defence data for male Football for seasons 2019 and 2021
 defence_data = fb_get_defence("MALE", [2019, 2021])
 print(defence_data.head())
-
-# Get defence data for female Football (returns empty DataFrame as currently only male data is available)
-defence_data_female = fb_get_defence("FEMALE", [2019, 2021])
-print(defence_data_female.head())
 ```
 
 ### `fb_get_kicking`
@@ -117,10 +101,6 @@ from usportspy import fb_get_kicking
 # Get kicking data for male Football for seasons 2019 and 2021
 kicking_data = fb_get_kicking("MALE", [2019, 2021])
 print(kicking_data.head())
-
-# Get kicking data for female Football (returns empty DataFrame as currently only male data is available)
-kicking_data_female = fb_get_kicking("FEMALE", [2019, 2021])
-print(kicking_data_female.head())
 ```
 
 ### `fb_get_pbp`
@@ -141,10 +121,6 @@ from usportspy import fb_get_pbp
 # Get play-by-play data for male Football for seasons 2019 and 2021
 pbp_data = fb_get_pbp("MALE", [2019, 2021])
 print(pbp_data.head())
-
-# Get play-by-play data for female Football (returns empty DataFrame as currently only male data is available)
-pbp_data_female = fb_get_pbp("FEMALE", [2019, 2021])
-print(pbp_data_female.head())
 ```
 
 ### `fb_get_scoring_summaries`
@@ -165,8 +141,4 @@ from usportspy import fb_get_scoring_summaries
 # Get scoring summaries for male Football for seasons 2019 and 2021
 scoring_summaries = fb_get_scoring_summaries("MALE", [2019, 2021])
 print(scoring_summaries.head())
-
-# Get scoring summaries for female Football (returns empty DataFrame as currently only male data is available)
-scoring_summaries_female = fb_get_scoring_summaries("FEMALE", [2019, 2021])
-print(scoring_summaries_female.head())
 ```
