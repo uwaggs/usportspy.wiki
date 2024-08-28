@@ -44,7 +44,7 @@ Fetches the team box scores for Field Hockey games based on gender and seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the team box scores for the specified seasons.
+- `pd.DataFrame`: A DataFrame containing the team box scores for the specified seasons. The columns of the returned DataFrame are: player, team, sh, sog, g, a, ds, min, yellow_card, red_card, game_id, sog_against, ga, sv, goalie_mins, game_date, season, and season_type.
 
 #### Example:
 ```python
@@ -56,7 +56,12 @@ print(team_box_scores_female.head())
 ```
 Expected output:
 ```
-NOT YET ADDED
+             player      team  sh  sog  g  a  ds  min  yellow_card  red_card        game_id  sog_against  ga  sv goalie_mins game_date   season season_type
+0       Alycia Gray      York   0    0  0  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+1      Amber Sandhu      York   2    2  1  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+2  Anna Mollenhauer  Victoria   3    0  0  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+3       Anso Hannes  Victoria   1    0  0  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+4       Cara Butler  Victoria   0    0  0  0   0    0            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
 ```
 
 ### `fh_get_player_box_score`
@@ -68,7 +73,7 @@ Fetches the player box scores for Field Hockey games based on gender and seasons
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores for the specified seasons.
+- `pd.DataFrame`: A DataFrame containing the player box scores for the specified seasons. The columns of the returned DataFrame are: player, team, sh, sog, g, a, ds, min, yellow_card, red_card, game_id, sog_against, ga, sv, goalie_mins, game_date, season, and season_type.
 
 #### Example:
 ```python
@@ -80,7 +85,12 @@ print(player_box_scores_female.head())
 ```
 Expected output:
 ```
-NOT YET ADDED
+             player      team  sh  sog  g  a  ds  min  yellow_card  red_card        game_id  sog_against  ga  sv goalie_mins game_date   season season_type
+0       Alycia Gray      York   0    0  0  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+1      Amber Sandhu      York   2    2  1  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+2  Anna Mollenhauer  Victoria   3    0  0  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+3       Anso Hannes  Victoria   1    0  0  0   0   70            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
+4       Cara Butler  Victoria   0    0  0  0   0    0            0         0  20181102_31o6          NaN NaN NaN         NaN       NaN  2018-19           c
 ```
 
 ### `fh_get_pbp`
@@ -111,3 +121,4 @@ Expected output:
 3  5:28          Shot by York Sara Vollmerhausen, Blocked.        1  20181102_31o6  2018-19           c
 4  9:01  Shot by York Chloe Walton, Save (by goalie) Ro...        1  20181102_31o6  2018-19           c
 ```
+
