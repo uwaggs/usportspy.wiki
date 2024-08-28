@@ -1,6 +1,6 @@
 # Track and Field Functions
 
-The `usportspy` package includes functions to retrieve various data related to Track and Field, such as athlete rankings, team rankings, rosters, meet results, and universities.
+The `usportspy` package includes functions to retrieve various data related to Track and Field, such as athlete rankings, team rankings, rosters, meet results, and universities. Note for fields that return a part of a URL that the prefix should be `https://www.trackie.com` as that is where the reference is to.
 
 ## Functions
 

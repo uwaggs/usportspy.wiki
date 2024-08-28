@@ -118,7 +118,12 @@ print(defence_data.head())
 ```
 Expected output:
 ```
-DATA WILL BE ADDED
+  number           player  solo  ast  total  sacks  sacks_yds  tfl  tfl_yds  ff  fr  fr_yds  int  int_yds  br_up  blks  qbh      team        game_id   season season_type
+0      1  D. Jupiter-Dean     5    2    6.0    0.0        0.0  0.0        0   0   0       0    1        0      0     0    0  Waterloo  20191026_u0mq  2019-20           p
+1     30      Tyrell Ford     3    3    4.5    0.0        0.0  0.0        0   0   0       0    0        0      1     0    0  Waterloo  20191026_u0mq  2019-20           p
+2      8     Jethro Oleko     4    0    4.0    0.0        0.0  0.0        0   0   0       0    0        0      0     0    0  Waterloo  20191026_u0mq  2019-20           p
+3     46      Kurtis Gray     3    1    3.5    2.0        9.0  2.0        9   0   0       0    1       75      1     0    0  Waterloo  20191026_u0mq  2019-20           p
+4     99     Joshua Brown     3    1    3.5    0.0        0.0  0.0        0   0   0       0    0        0      1     0    0  Waterloo  20191026_u0mq  2019-20           p
 ```
 
 

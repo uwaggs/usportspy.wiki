@@ -1,6 +1,6 @@
 # Cross-Country Module
 
-The `usportspy` package provides functions to retrieve various data related to Cross-Country, such as team rankings, rosters, meet results, and universities.
+The `usportspy` package provides functions to retrieve various data related to Cross-Country, such as team rankings, rosters, meet results, and universities. Note for fields that return a part of a URL that the prefix should be `https://www.trackie.com` as that is where the reference is to.
 
 ## Functions
 

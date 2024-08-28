@@ -138,7 +138,7 @@ Fetches the play-by-play (PBP) data for volleyball games over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data.
+- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: event, home, away, score, set, game_id, season, and season_type.
 
 #### Example:
 ```python
@@ -154,6 +154,18 @@ print(female_pbp.head())
 ```
 Expected output:
 ```
-EXAMPLE WILL BE ADDED
+                                               event  home away score  set        game_id   season season_type
+0  BRNM starters: Mason Metcalf; Reece Dixon; Cha...  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
+1  CGY starters: Tomas Sorra; Hamish Hazelden; Li...  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
+2                          CGY subs: Bradley Noskey.  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
+3          [Robin Baghdady] Service error. Point CGY  BRNM  CGY   1-0    1  20200220_io53  2019-20           p
+4  [Mitchell Higgin] Service ace (Max Brook). Poi...  BRNM  CGY   2-0    1  20200220_io53  2019-20           p
+
+                                               event      home    away score  set        game_id   season season_type
+0  SAINT MA starters: Megan Bruhm; Emilla Conlon;...  SAINT MA  ACADIA   NaN    1  20200220_296h  2019-20           p
+1  ACADIA starters: Peyton DeWolfe; Hannah Helm; ...  SAINT MA  ACADIA   NaN    1  20200220_296h  2019-20           p
+2  [Peyton DeWolfe] Attack error by Taylor Collom...  SAINT MA  ACADIA   0-1    1  20200220_296h  2019-20           p
+3        [Bethany Smith] Service error. Point ACADIA  SAINT MA  ACADIA   1-1    1  20200220_296h  2019-20           p
+4     [Hannah Helm] Service ace (Team). Point ACADIA  SAINT MA  ACADIA   2-1    1  20200220_296h  2019-20           p
 ```
 
