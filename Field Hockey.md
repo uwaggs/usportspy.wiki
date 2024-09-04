@@ -9,7 +9,7 @@ The `usportspy` package provides functions to retrieve various data related to F
 Fetches the schedule for Field Hockey games based on gender.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Currently, only `"FEMALE"` data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
 
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the schedule for Field Hockey games. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, post_season, and season.
@@ -19,7 +19,7 @@ Fetches the schedule for Field Hockey games based on gender.
 from usportspy import fh_get_schedule
 
 # Get the schedule for female Field Hockey
-schedule_female = fh_get_schedule("FEMALE")
+schedule_female = fh_get_schedule("w")
 print(schedule_female.head())
 ```
 Expected ouptut:
@@ -40,7 +40,7 @@ Expected ouptut:
 Fetches the team box scores for Field Hockey games based on gender and seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Currently, only `"FEMALE"` data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -51,7 +51,7 @@ Fetches the team box scores for Field Hockey games based on gender and seasons.
 from usportspy import fh_get_team_box_score
 
 # Get team box scores for female Field Hockey for the 2018 and 2019 seasons
-team_box_scores_female = fh_get_team_box_score("FEMALE", [2018, 2019])
+team_box_scores_female = fh_get_team_box_score("w", [2018, 2019])
 print(team_box_scores_female.head())
 ```
 Expected output:
@@ -69,7 +69,7 @@ Expected output:
 Fetches the player box scores for Field Hockey games based on gender and seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Currently, only `"FEMALE"` data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -80,7 +80,7 @@ Fetches the player box scores for Field Hockey games based on gender and seasons
 from usportspy import fh_get_player_box_score
 
 # Get player box scores for female Field Hockey for the 2018 and 2019 seasons
-player_box_scores_female = fh_get_player_box_score("FEMALE", [2018, 2019])
+player_box_scores_female = fh_get_player_box_score("w", [2018, 2019])
 print(player_box_scores_female.head())
 ```
 Expected output:
@@ -98,7 +98,7 @@ Expected output:
 Fetches the play-by-play (PBP) data for Field Hockey games based on gender and seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Currently, only `"FEMALE"` data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -109,7 +109,7 @@ Fetches the play-by-play (PBP) data for Field Hockey games based on gender and s
 from usportspy import fh_get_pbp
 
 # Get play-by-play data for female Field Hockey for the 2018 and 2019 seasons
-pbp_female = fh_get_pbp("FEMALE", [2018, 2019])
+pbp_female = fh_get_pbp("w", [2018, 2019])
 print(pbp_female.head())
 ```
 Expected output:

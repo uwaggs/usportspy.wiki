@@ -9,7 +9,7 @@ The `usportspy` package offers functions to retrieve wrestling-related data, suc
 Fetches wrestling athlete rankings for a specified gender and weight category.
 
 #### Parameters:
-- `gender` (str): Specifies the gender of the athletes. Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Specifies the gender of the athletes. Must be either `"m"` or `"w"`.
 - `weight` (int): The weight category in kilograms.
 
 #### Returns:
@@ -20,11 +20,11 @@ Fetches wrestling athlete rankings for a specified gender and weight category.
 from usportspy import wrestling_athlete_rankings
 
 # Get male athlete rankings in the 57kg weight category
-male_athlete_rankings = wrestling_athlete_rankings("MALE", 57)
+male_athlete_rankings = wrestling_athlete_rankings("m", 57)
 print(male_athlete_rankings.head())
 
 # Get female athlete rankings in the 56kg weight category
-female_athlete_rankings = wrestling_athlete_rankings("FEMALE", 56)
+female_athlete_rankings = wrestling_athlete_rankings("w", 56)
 print(female_athlete_rankings.head())
 ```
 Expected output:
@@ -49,7 +49,7 @@ Expected output:
 Fetches wrestling team rankings for a specified gender.
 
 #### Parameters:
-- `gender` (str): Specifies the gender of the teams. Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the team rankings. The columns of the returned DataFrame are: Rank, School, Points, Previous Rank, and Last Updated.
@@ -59,11 +59,11 @@ Fetches wrestling team rankings for a specified gender.
 from usportspy import wrestling_team_rankings
 
 # Get male team rankings
-male_team_rankings = wrestling_team_rankings("MALE")
+male_team_rankings = wrestling_team_rankings("m")
 print(male_team_rankings.head())
 
 # Get female team rankings
-female_team_rankings = wrestling_team_rankings("FEMALE")
+female_team_rankings = wrestling_team_rankings("w")
 print(female_team_rankings.head())
 ```
 Expected output:

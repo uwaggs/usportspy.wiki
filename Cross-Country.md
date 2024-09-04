@@ -9,7 +9,7 @@ The `usportspy` package provides functions to retrieve various data related to C
 Fetches the rankings of cross-country teams based on gender, seasons, and universities.
 
 #### Parameters:
-- `gender` (str): Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
@@ -21,7 +21,7 @@ Fetches the rankings of cross-country teams based on gender, seasons, and univer
 from usportspy import xc_team_rankings
 
 # Get the team rankings for male teams in the 2023 season
-team_rankings = xc_team_rankings("MALE", seasons=[2023])
+team_rankings = xc_team_rankings("m", seasons=[2023])
 print(team_rankings.head())
 ```
 Expected output:
@@ -40,7 +40,7 @@ Expected output:
 Fetches the rosters of cross-country teams based on gender, seasons, and universities.
 
 #### Parameters:
-- `gender` (str): Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
@@ -52,7 +52,7 @@ Fetches the rosters of cross-country teams based on gender, seasons, and univers
 from usportspy import xc_rosters
 
 # Get the rosters for female teams in the 2024 season
-rosters = xc_rosters("FEMALE", seasons=[2024])
+rosters = xc_rosters("w", seasons=[2024])
 print(rosters.head())
 ```
 Expected output:

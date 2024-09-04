@@ -9,7 +9,7 @@ The `usportspy` package provides functions to retrieve Football-related data, in
 Fetches the Football schedule based on gender.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: Date, Away, Away_score, Home, home_score, Status, Notes, Month, box_scores, conference, division, Exhibition, PostSeason, and season.
@@ -19,7 +19,7 @@ Fetches the Football schedule based on gender.
 from usportspy import fb_get_schedule
 
 # Get the schedule for male Football
-schedule_male = fb_get_schedule("MALE")
+schedule_male = fb_get_schedule("m")
 print(schedule_male.head())
 ```
 Expected output:
@@ -39,7 +39,7 @@ Expected output:
 Fetches the Football returns data for specified seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -50,7 +50,7 @@ Fetches the Football returns data for specified seasons.
 from usportspy import fb_get_returns
 
 # Get returns data for male Football for seasons 2019 and 2021
-returns_data = fb_get_returns("MALE", [2019, 2021])
+returns_data = fb_get_returns("m", [2019, 2021])
 print(returns_data.head())
 ```
 Expected output:
@@ -71,7 +71,7 @@ Expected output:
 Fetches the Football offence data for specified seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -82,7 +82,7 @@ Fetches the Football offence data for specified seasons.
 from usportspy import fb_get_offence
 
 # Get offence data for male Football for seasons 2019 and 2021
-offence_data = fb_get_offence("MALE", [2019, 2021])
+offence_data = fb_get_offence("m", [2019, 2021])
 print(offence_data.head())
 ```
 Expected output:
@@ -102,7 +102,7 @@ Expected output:
 Fetches the Football defence data for specified seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -113,7 +113,7 @@ Fetches the Football defence data for specified seasons.
 from usportspy import fb_get_defence
 
 # Get defence data for male Football for seasons 2019 and 2021
-defence_data = fb_get_defence("MALE", [2019, 2021])
+defence_data = fb_get_defence("m", [2019, 2021])
 print(defence_data.head())
 ```
 Expected output:
@@ -132,7 +132,7 @@ Expected output:
 Fetches the Football kicking data for specified seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -143,7 +143,7 @@ Fetches the Football kicking data for specified seasons.
 from usportspy import fb_get_kicking
 
 # Get kicking data for male Football for seasons 2019 and 2021
-kicking_data = fb_get_kicking("MALE", [2019, 2021])
+kicking_data = fb_get_kicking("m", [2019, 2021])
 print(kicking_data.head())
 ```
 Expected output:
@@ -164,7 +164,7 @@ Expected output:
 Fetches the Football play-by-play data for specified seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -175,7 +175,7 @@ Fetches the Football play-by-play data for specified seasons.
 from usportspy import fb_get_pbp
 
 # Get play-by-play data for male Football for seasons 2019 and 2021
-pbp_data = fb_get_pbp("MALE", [2019, 2021])
+pbp_data = fb_get_pbp("m", [2019, 2021])
 print(pbp_data.head())
 ```
 Expected output:
@@ -194,7 +194,7 @@ Expected output:
 Fetches the Football scoring summaries for specified seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"MALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -205,7 +205,7 @@ Fetches the Football scoring summaries for specified seasons.
 from usportspy import fb_get_scoring_summaries
 
 # Get scoring summaries for male Football for seasons 2019 and 2021
-scoring_summaries = fb_get_scoring_summaries("MALE", [2019, 2021])
+scoring_summaries = fb_get_scoring_summaries("m", [2019, 2021])
 print(scoring_summaries.head())
 ```
 Expected output:

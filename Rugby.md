@@ -9,7 +9,7 @@ The `usportspy` package provides functions to retrieve Rugby-related data, inclu
 Fetches the Rugby schedule based on gender.
 
 #### Parameters:
-- `gender` (str): Must be `"MALE"` or `"FEMALE"`. Note that only `"FEMALE"` data is currently available.
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Women's data is currently available.
 
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the Rugby schedule. The columns of the returned DataFrame are: Date, Away, Away_score, Home, home_score, Status, Notes, Month, conference, division, Exhibition, PostSeason, and season.
@@ -19,7 +19,7 @@ Fetches the Rugby schedule based on gender.
 from usportspy import rugby_get_schedule
 
 # Get the schedule for female Rugby
-schedule_female = rugby_get_schedule("FEMALE")
+schedule_female = rugby_get_schedule("w")
 print(schedule_female.head())
 ```
 Expected output:

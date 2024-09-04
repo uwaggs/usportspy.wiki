@@ -9,7 +9,7 @@ The `usportspy` package includes functions to retrieve ice hockey-related data, 
 Fetches the ice hockey schedule for the specified gender.
 
 #### Parameters:
-- `gender` (str): Specifies the gender of the teams. Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the ice hockey schedule. The columns of the returned DataFrame are: Date, Away, Away_score, Home, home_score, Status, Notes, Month, box_scores, conference, division, Exhibition, PostSeason, and season.
@@ -19,7 +19,7 @@ Fetches the ice hockey schedule for the specified gender.
 from usportspy import ice_hockey_get_schedule
 
 # Get the schedule for female teams
-male_schedule = ice_hockey_get_schedule("FEMALE")
+male_schedule = ice_hockey_get_schedule("w")
 print(male_schedule.head())
 ```
 Expected output:
@@ -40,7 +40,7 @@ Expected output:
 Fetches the team box score data for ice hockey teams over specified seasons. Only data for women's teams is available.
 
 #### Parameters:
-- `gender` (str): Specifies the gender of the teams. Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
 
 #### Returns:
@@ -51,7 +51,7 @@ Fetches the team box score data for ice hockey teams over specified seasons. Onl
 from usportspy import ice_hockey_get_team_box_score
 
 # Get team box scores for male teams for the 2019 and 2021 seasons (note: will return female data)
-male_team_box_score = ice_hockey_get_team_box_score("MALE", [2019, 2021])
+male_team_box_score = ice_hockey_get_team_box_score("m", [2019, 2021])
 print(male_team_box_score.head())
 ```
 Expected output:
@@ -69,7 +69,7 @@ Expected output:
 Fetches the player box score data for ice hockey players over specified seasons. Only data for women's teams is available.
 
 #### Parameters:
-- `gender` (str): Specifies the gender of the teams. Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
 
 #### Returns:
@@ -80,7 +80,7 @@ Fetches the player box score data for ice hockey players over specified seasons.
 from usportspy import ice_hockey_get_player_box_score
 
 # Get player box scores for male teams for the 2019 and 2021 seasons (note: will return female data)
-male_player_box_score = ice_hockey_get_player_box_score("MALE", [2019, 2021])
+male_player_box_score = ice_hockey_get_player_box_score("m", [2019, 2021])
 print(male_player_box_score.head())
 ```
 Expected output:
@@ -101,7 +101,7 @@ Expected output:
 Fetches the play-by-play (PBP) data for ice hockey games over specified seasons. Only data for women's teams is available.
 
 #### Parameters:
-- `gender` (str): Specifies the gender of the teams. Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
 
 #### Returns:
@@ -112,7 +112,7 @@ Fetches the play-by-play (PBP) data for ice hockey games over specified seasons.
 from usportspy import ice_hockey_get_pbp
 
 # Get PBP data for female teams for the 2019 and 2021 seasons
-female_pbp = ice_hockey_get_pbp("FEMALE", [2019, 2021])
+female_pbp = ice_hockey_get_pbp("w", [2019, 2021])
 print(female_pbp.head())
 ```
 Expected output:

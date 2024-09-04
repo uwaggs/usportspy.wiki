@@ -9,7 +9,7 @@ The `usportspy` package includes functions to retrieve various data related to T
 Fetches the rankings of track and field athletes based on gender, seasons, athlete names, events, and universities.
 
 #### Parameters:
-- `gender` (str): Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 - `athlete_names` (list of str, optional): List of athlete names to filter by.
 - `events` (list of str, optional): List of events to filter by.
@@ -23,7 +23,7 @@ Fetches the rankings of track and field athletes based on gender, seasons, athle
 from usportspy import tnf_athlete_rankings
 
 # Get the rankings for male athletes in the 2019 season
-rankings = tnf_athlete_rankings("MALE", seasons=[2019])
+rankings = tnf_athlete_rankings("m", seasons=[2019])
 print(rankings.head())
 ```
 Expected output:
@@ -45,7 +45,7 @@ Expected output:
 Fetches the rankings of track and field teams based on gender, seasons, and universities.
 
 #### Parameters:
-- `gender` (str): Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
@@ -57,7 +57,7 @@ Fetches the rankings of track and field teams based on gender, seasons, and univ
 from usportspy import tnf_team_rankings
 
 # Get the team rankings for female teams in the 2023 season
-team_rankings = tnf_team_rankings("FEMALE", seasons=[2023])
+team_rankings = tnf_team_rankings("w", seasons=[2023])
 print(team_rankings.head())
 ```
 Expected output:
@@ -75,7 +75,7 @@ Expected output:
 Fetches the rosters of track and field teams based on gender, seasons, and universities.
 
 #### Parameters:
-- `gender` (str): Must be either `"MALE"` or `"FEMALE"`.
+- `gender` (str): Must be either `"m"` or `"w"`.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
@@ -87,7 +87,7 @@ Fetches the rosters of track and field teams based on gender, seasons, and unive
 from usportspy import tnf_rosters
 
 # Get the rosters for male teams in the 2024 season
-rosters = tnf_rosters("MALE", seasons=[2024])
+rosters = tnf_rosters("m", seasons=[2024])
 print(rosters.head())
 ```
 Expected output:
