@@ -9,7 +9,7 @@ The `usportspy` package provides functions to retrieve various data related to F
 Fetches the schedule for Field Hockey games based on gender.
 
 #### Parameters:
-- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in U SPORTS.
 
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the schedule for Field Hockey games. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, post_season, and season.
@@ -40,7 +40,7 @@ Expected ouptut:
 Fetches the team box scores for Field Hockey games based on gender and seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in U SPORTS.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -69,7 +69,7 @@ Expected output:
 Fetches the player box scores for Field Hockey games based on gender and seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in U SPORTS.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
@@ -98,7 +98,7 @@ Expected output:
 Fetches the play-by-play (PBP) data for Field Hockey games based on gender and seasons.
 
 #### Parameters:
-- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in USPORTS.
+- `gender` (str): Must be `"m"` or `"w"`. Currently, only Women's data is available in U SPORTS.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
