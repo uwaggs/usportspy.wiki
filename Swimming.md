@@ -12,7 +12,7 @@ Fetches the rankings of swimming teams.
 - None
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the swimming team rankings. The columns of the returned DataFrame are: Rank, Team, Count, Gender, and Date.
+- `pd.DataFrame`: A DataFrame containing the swimming team rankings. The columns of the returned DataFrame are: rank, team, count, gender, and date.
 
 #### Example:
 ```python
@@ -24,7 +24,7 @@ print(team_rankings.head())
 ```
 Expected output:
 ```
-   Rank                            Team  Count Gender        Date
+   rank                            team  count gender        date
 0     1           University Of Toronto    585   Male  31/05/2024
 1     2  University Of British Columbia    485   Male  31/05/2024
 2     3   University Of Calgary Varsity    409   Male  31/05/2024
@@ -40,7 +40,7 @@ Fetches the rankings of swimming athletes.
 - None
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the swimming athlete rankings. The columns of the returned DataFrame are: Season, Gender, Rank, Athlete/University, Age, Team, Conference, Date, Meet, Time, FINA, Event, and Date Collected.
+- `pd.DataFrame`: A DataFrame containing the swimming athlete rankings. The columns of the returned DataFrame are: season, gender, rank, athlete_university, age, team, conference, date, meet, time, fina, event, and date_collected.
 
 #### Example:
 ```python
@@ -52,7 +52,7 @@ print(athlete_rankings.head())
 ```
 Expected output:
 ```
-      Season Gender  Rank Athlete/University   Age    Team   Conference        Date                                               Meet   Time  FINA    Event Date Collected
+      season gender  rank athlete_university   age    team   conference        date                                               meet   time  fina    event date_collected
 0  2007-2008   Male     1      Forde, Martyn  22.0      UT      Ontario  2007-11-24                                    BELL Grand Prix  22.78   815  50 Free     27/06/2024
 1  2007-2008   Male     2   Haynes, Terrence  23.0      UT      Ontario  2008-02-08                   Ontario University Championships  22.84   809  50 Free     27/06/2024
 2  2007-2008   Male     3         Ng, Callum  22.0    UBCT  Canada West  2008-01-25                 Canada West Swimming Championships  23.09   783  50 Free     27/06/2024

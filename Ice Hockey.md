@@ -12,7 +12,7 @@ Fetches the ice hockey schedule for the specified gender.
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the ice hockey schedule. The columns of the returned DataFrame are: Date, Away, Away_score, Home, home_score, Status, Notes, Month, box_scores, conference, division, Exhibition, PostSeason, and season.
+- `pd.DataFrame`: A DataFrame containing the ice hockey schedule. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
 
 #### Example:
 ```python
@@ -24,7 +24,7 @@ print(male_schedule.head())
 ```
 Expected output:
 ```
-      Date        Away  Away_score          Home  home_score Status  ...                                         box_scores conference division  Exhibition  PostSeason    season
+      date        away  away_score          home  home_score status  ...                                         box_scores conference division  exhibition  postseason    season
 0  Tue. 13     Moncton         0.0    St. Thomas         1.0  Final  ...  https://en.usports.ca/sports/wice/2023-24p/box...          0        0           0           1  2023-24p
 1  Wed. 14   Dalhousie         0.0  Saint Mary's         2.0  Final  ...  https://en.usports.ca/sports/wice/2023-24p/box...          0        0           0           1  2023-24p
 2  Fri. 16     Calgary         1.0  Saskatchewan         2.0  Final  ...  https://en.usports.ca/sports/wice/2023-24p/box...          0        0           0           1  2023-24p
@@ -46,6 +46,7 @@ Fetches the team box score data for ice hockey teams over specified seasons. Onl
 #### Returns:
 - `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: team, goals_p1, goals_p2, goals_p3, goals_pot, goals_p2ot, goals_p3ot, goals_p4ot, goals_total, shots_1, shots_2, shots_3, shots_total, shots_ot, shots_2ot, shots_3ot, shots_4ot, game_id, season, and season_type.
 
+
 #### Example:
 ```python
 from usportspy import ice_hockey_get_team_box_score
@@ -56,12 +57,14 @@ print(male_team_box_score.head())
 ```
 Expected output:
 ```
-     team  goals_p1  goals_p2  goals_p3  goals_pot  goals_p2ot  goals_p3ot  goals_p4ot  goals_total  shots_1  shots_2  shots_3  shots_total  shots_ot  shots_2ot  shots_3ot  shots_4ot        game_id   season season_type
-0  Acadia         1       0.0       0.0        1.0         NaN         NaN         NaN          2.0        5     10.0      4.0           20       1.0        NaN        NaN        NaN  20190917_7bxt  2019-20           r
-1  Acadia         1       1.0       0.0        NaN         NaN         NaN         NaN          2.0       12     13.0     10.0           35       NaN        NaN        NaN        NaN  20190927_x69c  2019-20           r
-2  Acadia         0       3.0       3.0        NaN         NaN         NaN         NaN          6.0       11      9.0      9.0           29       NaN        NaN        NaN        NaN  20190928_q2el  2019-20           r
-3  Acadia         1       1.0       2.0        NaN         NaN         NaN         NaN          4.0       18      7.0     10.0           35       NaN        NaN        NaN        NaN  20191011_94na  2019-20           r
-4  Acadia         3       0.0       1.0        NaN         NaN         NaN         NaN          4.0       13      8.0      9.0           30       NaN        NaN        NaN        NaN  20191016_5147  2019-20           r
+     team  goals_p1  goals_p2  goals_p3  goals_pot  goals_p2ot  goals_p3ot  goals_p4ot  ...  shots_total  shots_ot  shots_2ot  shots_3ot  shots_4ot        game_id   season  season_type
+0  Acadia         1       0.0       0.0        1.0         NaN         NaN         NaN  ...           20       1.0        NaN        NaN        NaN  20190917_7bxt  2019-20            r
+1  Acadia         1       1.0       0.0        NaN         NaN         NaN         NaN  ...           35       NaN        NaN        NaN        NaN  20190927_x69c  2019-20            r
+2  Acadia         0       3.0       3.0        NaN         NaN         NaN         NaN  ...           29       NaN        NaN        NaN        NaN  20190928_q2el  2019-20            r
+3  Acadia         1       1.0       2.0        NaN         NaN         NaN         NaN  ...           35       NaN        NaN        NaN        NaN  20191011_94na  2019-20            r
+4  Acadia         3       0.0       1.0        NaN         NaN         NaN         NaN  ...           30       NaN        NaN        NaN        NaN  20191016_5147  2019-20            r
+
+[5 rows x 20 columns]
 ```
 
 ### `ice_hockey_get_player_box_score`
@@ -85,12 +88,12 @@ print(male_player_box_score.head())
 ```
 Expected output:
 ```
-             skaters player_number  pos    g    a  plus_minus    s  face_off_won  ...  goalie_mins  sv shots_against  goalie_pim        game_id                                       player_links   season  season_type
-0       Adam Holwell            13  NaN  0.0  1.0        -2.0  3.0           0.0  ...          NaN NaN           NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
-1      Adam Laishram            21  NaN  0.0  0.0        -1.0  1.0           0.0  ...          NaN NaN           NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
-2          Alex Noel            23  NaN  0.0  0.0        -1.0  4.0          11.0  ...          NaN NaN           NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
-3  Alexandre Bernier             9  NaN  0.0  0.0         0.0  2.0           0.0  ...          NaN NaN           NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
-4    Alexandre Jacob            26  NaN  0.0  0.0         0.0  3.0           3.0  ...          NaN NaN           NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
+             skaters player_number  pos    g    a  plus_minus    s  ...  sv  shots_against  goalie_pim        game_id                                       player_links   season  season_type
+0       Adam Holwell            13  NaN  0.0  1.0        -2.0  3.0  ... NaN            NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
+1      Adam Laishram            21  NaN  0.0  0.0        -1.0  1.0  ... NaN            NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
+2          Alex Noel            23  NaN  0.0  0.0        -1.0  4.0  ... NaN            NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
+3  Alexandre Bernier             9  NaN  0.0  0.0         0.0  2.0  ... NaN            NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
+4    Alexandre Jacob            26  NaN  0.0  0.0         0.0  3.0  ... NaN            NaN         NaN  20200212_3fy5  /sports/mice/2019-20p/boxscores/20200212_3fy5....  2019-20            p
 
 [5 rows x 20 columns]
 ```

@@ -12,7 +12,7 @@ Fetches the volleyball schedule for the specified gender.
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the volleyball schedule. The columns of the returned DataFrame are: Date, Away, Away_score, Home, home_score, Status, Notes, Month, box_scores, conference, division, Exhibition, PostSeason, and season.
+- `pd.DataFrame`: A DataFrame containing the volleyball schedule. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
 
 #### Example:
 ```python
@@ -28,21 +28,24 @@ print(female_schedule.head())
 ```
 Expected output:
 ```
-      Date       Away  Away_score             Home  home_score Status  ...                                         box_scores conference division  Exhibition  PostSeason    season
-0  Wed. 21  Nipissing         3.0         Waterloo         2.0  Final  ...                                                NaN          0        0           0           1  2023-24p
-1  Thu. 22   Manitoba         3.0          Alberta         2.0  Final  ...                                                NaN          0        0           0           1  2023-24p
-2  Thu. 22    Brandon         0.0  Trinity Western         3.0  Final  ...  https://en.usports.ca/sports/mvball/2023-24p/b...          0        0           0           1  2023-24p
-3  Fri. 23        UNB         2.0            Laval         3.0  Final  ...  https://en.usports.ca/sports/mvball/2023-24p/b...          0        0           0           1  2023-24p
-4  Fri. 23   Montreal         1.0       Sherbrooke         3.0  Final  ...                                                NaN          0        0           0           1  2023-24p
+      date       away  away_score             home  home_score  ... conference division exhibition postseason    season
+0  Wed. 21  Nipissing         3.0         Waterloo         2.0  ...          0        0          0          1  2023-24p
+1  Thu. 22   Manitoba         3.0          Alberta         2.0  ...          0        0          0          1  2023-24p
+2  Thu. 22    Brandon         0.0  Trinity Western         3.0  ...          0        0          0          1  2023-24p
+3  Fri. 23        UNB         2.0            Laval         3.0  ...          0        0          0          1  2023-24p
+4  Fri. 23   Montreal         1.0       Sherbrooke         3.0  ...          0        0          0          1  2023-24p
 
 [5 rows x 14 columns]
 
-      Date             Away  Away_score          Home  home_score        Status         Notes           Month box_scores  conference  division  Exhibition  PostSeason   season
-0  Sat. 28              UNB         NaN        Acadia         NaN   7:00 PM ADT  (Pre-Season)  September 2024        NaN           0         0           1           0  2024-25
-1  Fri. 18          Alberta         NaN           UFV         NaN  12:00 PM PDT           NaN    October 2024        NaN           1         0           0           0  2024-25
-2  Fri. 18           Regina         NaN  Saskatchewan         NaN   6:00 PM CDT           NaN    October 2024        NaN           1         0           0           0  2024-25
-3  Fri. 18  Trinity Western         NaN       MacEwan         NaN   5:00 PM MDT           NaN    October 2024        NaN           1         0           0           0  2024-25
-4  Fri. 18         Manitoba         NaN       Calgary         NaN   6:00 PM MDT           NaN    October 2024        NaN           1         0           0           0  2024-25
+
+      date             away  away_score          home  home_score        status  ... box_scores conference division  exhibition  postseason   season
+0  Sat. 28              UNB         NaN        Acadia         NaN   7:00 PM ADT  ...        NaN          0        0           1           0  2024-25
+1  Fri. 18          Alberta         NaN           UFV         NaN  12:00 PM PDT  ...        NaN          1        0           0           0  2024-25
+2  Fri. 18           Regina         NaN  Saskatchewan         NaN   6:00 PM CDT  ...        NaN          1        0           0           0  2024-25
+3  Fri. 18  Trinity Western         NaN       MacEwan         NaN   5:00 PM MDT  ...        NaN          1        0           0           0  2024-25
+4  Fri. 18         Manitoba         NaN       Calgary         NaN   6:00 PM MDT  ...        NaN          1        0           0           0  2024-25
+
+[5 rows x 14 columns]
 ```
 
 ### `volleyball_get_team_box_score`
@@ -77,6 +80,7 @@ Expected output:
 3    1   9  8  25  0.040   Calgary  20200220_io53  2/20/2020  at 7:00 PM      20  2019-20           p
 4    2   9  3  18  0.333   Calgary  20200220_io53  2/20/2020  at 7:00 PM      17  2019-20           p
 
+
    set   k  e  ta    pct     team_name        game_id              date_time  points   season season_type
 0    1  14  5  41  0.220  Saint Mary's  20200220_296h  2/20/2020  at 7:00 PM      25  2019-20           p
 1    2  10  2  35  0.229  Saint Mary's  20200220_296h  2/20/2020  at 7:00 PM      25  2019-20           p
@@ -110,21 +114,22 @@ print(female_player_box_score.head())
 ```
 Expected output:
 ```
-  player_number           player sp  k  e  ta  k_percentage   a  sa   ...  ba  be  bhe  pts  team_name                                       player_links        game_id             date_time start   season  season_type
-0             4      Tomas Sorra  3  2  0   2         1.000  24   1   ...   1   0    0  3.5    Calgary  /sports/mvball/2019-20p/boxscores/20200220_io5...  20200220_io53  2/20/2020 at 7:00 PM  True  2019-20            p
-1             7  Hamish Hazelden  3  4  7  18        -0.167   1   0   ...   0   0    0  4.0    Calgary  /sports/mvball/2019-20p/boxscores/20200220_io5...  20200220_io53  2/20/2020 at 7:00 PM  True  2019-20            p
-2            12      Mac McNicol  3  6  3  10         0.300   0   1   ...   0   0    0  7.0    Calgary  /sports/mvball/2019-20p/boxscores/20200220_io5...  20200220_io53  2/20/2020 at 7:00 PM  True  2019-20            p
-3            13  Mitchell Higgin  3  5  0   9         0.556   0   3   ...   2   0    0  9.0    Calgary  /sports/mvball/2019-20p/boxscores/20200220_io5...  20200220_io53  2/20/2020 at 7:00 PM  True  2019-20            p
-4            14       Liam Kuppe  3  6  2  16         0.250   1   0   ...   1   0    0  6.5    Calgary  /sports/mvball/2019-20p/boxscores/20200220_io5...  20200220_io53  2/20/2020 at 7:00 PM  True  2019-20            p
+  player_number           player sp  k  e  ...        game_id             date_time  start   season  season_type
+0             4      Tomas Sorra  3  2  0  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
+1             7  Hamish Hazelden  3  4  7  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
+2            12      Mac McNicol  3  6  3  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
+3            13  Mitchell Higgin  3  5  0  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
+4            14       Liam Kuppe  3  6  2  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
 
 [5 rows x 24 columns]
 
-  player_number            player sp   k  e  ta  k_percentage  a  sa   ...  ba  be  bhe   pts  team_name                                       player_links        game_id             date_time start   season  season_type
-0             1    Peyton DeWolfe  4  11  6  36         0.139  0   1   ...   0   0    0  12.0     Acadia  /sports/wvball/2019-20p/boxscores/20200220_296...  20200220_296h  2/20/2020 at 7:00 PM  True  2019-20            p
-1             4       Hannah Helm  4   7  2  21         0.238  0   3   ...   0   1    0  11.0     Acadia  /sports/wvball/2019-20p/boxscores/20200220_296...  20200220_296h  2/20/2020 at 7:00 PM  True  2019-20            p
-2             7     Emilie Albert  3   0  0   1         0.000  9   0   ...   0   0    0   0.0     Acadia  /sports/wvball/2019-20p/boxscores/20200220_296...  20200220_296h  2/20/2020 at 7:00 PM  True  2019-20            p
-3             8  Taylor Collombin  4   3  5  22        -0.091  0   0   ...   1   0    1   3.5     Acadia  /sports/wvball/2019-20p/boxscores/20200220_296...  20200220_296h  2/20/2020 at 7:00 PM  True  2019-20            p
-4             9     Jamie Crocket  4   1  1  12         0.000  0   0   ...   4   1    0   3.0     Acadia  /sports/wvball/2019-20p/boxscores/20200220_296...  20200220_296h  2/20/2020 at 7:00 PM  True  2019-20            p
+
+  player_number            player sp   k  e  ...        game_id             date_time  start   season  season_type
+0             1    Peyton DeWolfe  4  11  6  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
+1             4       Hannah Helm  4   7  2  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
+2             7     Emilie Albert  3   0  0  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
+3             8  Taylor Collombin  4   3  5  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
+4             9     Jamie Crocket  4   1  1  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
 
 [5 rows x 24 columns]
 ```
@@ -160,6 +165,7 @@ Expected output:
 2                          CGY subs: Bradley Noskey.  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
 3          [Robin Baghdady] Service error. Point CGY  BRNM  CGY   1-0    1  20200220_io53  2019-20           p
 4  [Mitchell Higgin] Service ace (Max Brook). Poi...  BRNM  CGY   2-0    1  20200220_io53  2019-20           p
+
 
                                                event      home    away score  set        game_id   season season_type
 0  SAINT MA starters: Megan Bruhm; Emilla Conlon;...  SAINT MA  ACADIA   NaN    1  20200220_296h  2019-20           p

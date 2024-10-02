@@ -12,7 +12,7 @@ Fetches the Football schedule based on gender.
 - `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: Date, Away, Away_score, Home, home_score, Status, Notes, Month, box_scores, conference, division, Exhibition, PostSeason, and season.
+- `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
 
 #### Example:
 ```python
@@ -24,7 +24,7 @@ print(schedule_male.head())
 ```
 Expected output:
 ```
-      Date        Away  Away_score           Home  home_score        Status  ...                                         box_scores conference division  Exhibition  PostSeason    season
+      date        away  away_score           home  home_score        status  ...                                         box_scores conference division  exhibition  postseason    season
 0   Sat. 2      RSEQ 4         NaN        RSEQ #1         NaN  12:00 PM EDT  ...                                                NaN          0        0           1           1  2024-25p
 1   Sat. 2      RSEQ 3         NaN        RSEQ #2         NaN   3:00 PM EDT  ...                                                NaN          0        0           1           1  2024-25p
 2   Sat. 9  SF Winners         NaN    Higher seed         NaN   1:00 PM EST  ...                                                NaN          0        0           0           0  2024-25p
@@ -55,12 +55,12 @@ print(returns_data.head())
 ```
 Expected output:
 ```
-            player  punting_returns_no  punting_returns_yds  punting_returns_avg  punting_returns_lg  punting_returns_td  ...  interception_returns_lg  interception_returns_td       team        game_id   season  season_type
-0      Tyrell Ford                 4.0                 49.0                 12.3                39.0                 0.0  ...                      NaN                      NaN  Waterloo   20191026_u0mq  2019-20            p
-1     Brandon Metz                 2.0                  6.0                  3.0                 6.0                 0.0  ...                      NaN                      NaN  Waterloo   20191026_u0mq  2019-20            p
-2     Kalem Beaver                 1.0                  8.0                  8.0                 8.0                 0.0  ...                      NaN                      NaN    Ottawa   20191026_u0mq  2019-20            p
-3  Tyler Ternowski                 NaN                  NaN                  NaN                 NaN                 NaN  ...                      NaN                      NaN  Waterloo   20191026_u0mq  2019-20            p
-4  Jacob Beukeboom                 NaN                  NaN                  NaN                 NaN                 NaN  ...                      NaN                      NaN  Waterloo   20191026_u0mq  2019-20            p
+            player  punting_returns_no  punting_returns_yds  punting_returns_avg  punting_returns_lg  ...  interception_returns_td       team        game_id   season  season_type
+0      Tyrell Ford                 4.0                 49.0                 12.3                39.0  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
+1     Brandon Metz                 2.0                  6.0                  3.0                 6.0  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
+2     Kalem Beaver                 1.0                  8.0                  8.0                 8.0  ...                      NaN    Ottawa   20191026_u0mq  2019-20            p
+3  Tyler Ternowski                 NaN                  NaN                  NaN                 NaN  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
+4  Jacob Beukeboom                 NaN                  NaN                  NaN                 NaN  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
 
 [5 rows x 20 columns]
 ```
@@ -87,12 +87,12 @@ print(offence_data.head())
 ```
 Expected output:
 ```
-           player    c_a  passing_yds  passing_lg  passing_td  passing_int  rtg  rushing_att  rushing_yds  ...  receiving_avg  receiving_lg  receiving_td  fumble_no  fumble_lost       team        game_id   season  season_type
-0        Tre Ford  16-24        225.0        45.0         2.0          1.0  NaN         15.0        122.0  ...            NaN           NaN           NaN        1.0          0.0  Waterloo   20191026_u0mq  2019-20            p
-1  Mitchell Baker    1-1          7.0         7.0         0.0          0.0  NaN          2.0        -11.0  ...            NaN           NaN           NaN        2.0          0.0  Waterloo   20191026_u0mq  2019-20            p
-2     Matt Mahler  21-35        286.0        37.0         1.0          2.0  NaN          3.0         17.0  ...            NaN           NaN           NaN        1.0          0.0    Ottawa   20191026_u0mq  2019-20            p
-3   Dion Pellerin    NaN          NaN         NaN         NaN          NaN  NaN         13.0         72.0  ...            NaN           NaN           NaN        NaN          NaN  Waterloo   20191026_u0mq  2019-20            p
-4     Nicklas Sua    NaN          NaN         NaN         NaN          NaN  NaN          6.0         13.0  ...            NaN           NaN           NaN        NaN          NaN  Waterloo   20191026_u0mq  2019-20            p
+           player    c_a  passing_yds  passing_lg  passing_td  passing_int  rtg  rushing_att  ...  receiving_lg  receiving_td  fumble_no  fumble_lost       team        game_id   season  season_type
+0        Tre Ford  16-24        225.0        45.0         2.0          1.0  NaN         15.0  ...           NaN           NaN        1.0          0.0  Waterloo   20191026_u0mq  2019-20            p
+1  Mitchell Baker    1-1          7.0         7.0         0.0          0.0  NaN          2.0  ...           NaN           NaN        2.0          0.0  Waterloo   20191026_u0mq  2019-20            p
+2     Matt Mahler  21-35        286.0        37.0         1.0          2.0  NaN          3.0  ...           NaN           NaN        1.0          0.0    Ottawa   20191026_u0mq  2019-20            p
+3   Dion Pellerin    NaN          NaN         NaN         NaN          NaN  NaN         13.0  ...           NaN           NaN        NaN          NaN  Waterloo   20191026_u0mq  2019-20            p
+4     Nicklas Sua    NaN          NaN         NaN         NaN          NaN  NaN          6.0  ...           NaN           NaN        NaN          NaN  Waterloo   20191026_u0mq  2019-20            p
 
 [5 rows x 23 columns]
 ```
@@ -106,7 +106,8 @@ Fetches the Football defence data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football defence data. The columns of the returned DataFrame are: player, solo, ast, total, sack, syds, tfl, tflyds, ff, fr, fryds, int, intyds, br_up, blks, qbh, team, game_id, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the Football defence data. The columns of the returned DataFrame are: number, player, solo, ast, total, sacks, sacks_yds, tfl, tfl_yds, ff, fr, fr_yds, int, int_yds, br_up, blks, qbh, team, game_id, season, and season_type.
+
 
 #### Example:
 ```python
@@ -148,12 +149,12 @@ print(kicking_data.head())
 ```
 Expected output:
 ```
-            player  punting_no  punting_yds  punting_avg  punting_lg  punting_tb  in_20  kicking_fga  ...  kickoffs_yds  kickoffs_avg  kickoffs_tb  kickoffs_ob       team        game_id   season  season_type
-0    J. Zlatinszky         4.0        134.0         33.5        55.0         0.0    1.0            1  ...         381.0          54.4          0.0          1.0  Waterloo   20191026_u0mq  2019-20            p
-1    Loic Legendre         6.0        217.0         36.2        45.0         0.0    0.0            0  ...           NaN           NaN          NaN          NaN    Ottawa   20191026_u0mq  2019-20            p
-2    Campbell Fair         NaN          NaN          NaN         NaN         NaN    NaN            2  ...          94.0          31.3          0.0          0.0    Ottawa   20191026_u0mq  2019-20            p
-3  Vincent Plouffe        10.0        421.0         42.1        77.0         0.0    1.0            2  ...         241.0          60.3          0.0          0.0  Carleton   20191026_1yum  2019-20            p
-4      Eric Stranz        11.0        424.0         38.5        50.0         1.0    1.0            2  ...         172.0          57.3          0.0          0.0    Guelph   20191026_1yum  2019-20            p
+            player  punting_no  punting_yds  punting_avg  punting_lg  punting_tb  in_20  ...  kickoffs_avg  kickoffs_tb  kickoffs_ob       team        game_id   season  season_type
+0    J. Zlatinszky         4.0        134.0         33.5        55.0         0.0    1.0  ...          54.4          0.0          1.0  Waterloo   20191026_u0mq  2019-20            p
+1    Loic Legendre         6.0        217.0         36.2        45.0         0.0    0.0  ...           NaN          NaN          NaN    Ottawa   20191026_u0mq  2019-20            p
+2    Campbell Fair         NaN          NaN          NaN         NaN         NaN    NaN  ...          31.3          0.0          0.0    Ottawa   20191026_u0mq  2019-20            p
+3  Vincent Plouffe        10.0        421.0         42.1        77.0         0.0    1.0  ...          60.3          0.0          0.0  Carleton   20191026_1yum  2019-20            p
+4      Eric Stranz        11.0        424.0         38.5        50.0         1.0    1.0  ...          57.3          0.0          0.0    Guelph   20191026_1yum  2019-20            p
 
 [5 rows x 23 columns]
 ```

@@ -14,7 +14,7 @@ Fetches the rankings of cross-country teams based on gender, seasons, and univer
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered cross-country team rankings. The columns of the returned DataFrame are: Season, Gender, Date, Week, Ranking, University, and PTS.
+- `pd.DataFrame`: A DataFrame containing the filtered cross-country team rankings. The columns of the returned DataFrame are: season, gender, date, week, ranking, university, and pts.
 
 #### Example:
 ```python
@@ -26,7 +26,7 @@ print(team_rankings.head())
 ```
 Expected output:
 ```
-   Season Gender        Date  Week  Ranking University  PTS
+   season gender        date  week  ranking university  pts
 0    2023    MEN  10/30/2023     7        1      Laval   96
 1    2023    MEN  10/30/2023     7        2        UBC   86
 2    2023    MEN  10/30/2023     7        3     Guelph   80
@@ -45,7 +45,7 @@ Fetches the rosters of cross-country teams based on gender, seasons, and univers
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered cross-country team rosters. The columns of the returned DataFrame are: University, Name, Sex, Birthday, Program/Position, Eligibility, Hometown, Type, and Recorded Date.
+- `pd.DataFrame`: A DataFrame containing the filtered cross-country team rosters. The columns of the returned DataFrame are: university, name, sex, birthday, program_position, eligibility, hometown, type, and recorded_date.
 
 #### Example:
 ```python
@@ -57,7 +57,7 @@ print(rosters.head())
 ```
 Expected output:
 ```
-          University               Name Sex Birthday                         Program/Position  Eligibility           Hometown     Type        Recorded Date
+          university               name sex birthday                         program_position  eligibility           hometown     type        recorded_date
 14  Brock University        Robyn Adamo   F     1999  Teacher Education - Intermediate Senior          NaN    Mississauga, ON  Athlete  08/15/2024-17:59:42
 15  Brock University  Anna Ciepielewski   F     2004                              Kinesiology          NaN      Brantford, ON  Athlete  08/15/2024-17:59:42
 16  Brock University      Elizabeth Gay   F     2000                                      NaN          NaN                NaN  Athlete  08/15/2024-17:59:42
@@ -75,7 +75,7 @@ Fetches the meet results of cross-country events based on seasons and universiti
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered cross-country meet results. The columns of the returned DataFrame are: Date, Name, Location, and Results.
+- `pd.DataFrame`: A DataFrame containing the filtered cross-country meet results. The columns of the returned DataFrame are: date, name, location, and results.
 
 #### Example:
 ```python
@@ -87,7 +87,7 @@ print(meet_results.head())
 ```
 Expected output:
 ```
-           Date                          Name               Location                                      Results
+           date                          name               location                                      results
 493  11/12/2022  USports Cross Country Champs            Halifax, NS  /results/usports-cross-country-champs/9082/
 494  10/29/2022                          RSEQ  Kinadapt - Rawdon, QC                          /results/rseq/9077/
 495  10/29/2022         Canada West XC Champs         Abbotsford, BC         /results/canada-west-xc-champs/9078/
@@ -103,7 +103,7 @@ Fetches the list of universities that have cross-country teams.
 - None
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the list of universities with cross-country teams. The columns of the returned DataFrame are: University, Conference, Link, Team Version, and Athlete Version.
+- `pd.DataFrame`: A DataFrame containing the list of universities with cross-country teams. The columns of the returned DataFrame are: university, conference, link, team_version, and athlete_version.
 
 #### Example:
 ```python
@@ -115,7 +115,7 @@ print(universities.head())
 ```
 Expected output:
 ```
-              University                    Conference                                               Link Team Version Athlete Version
+              university                    conference                                               link team_version athlete_version
 0       Brock University  Ontario University Athletics  https://www.trackie.com/usports/tnf/universiti...          NaN            BROC
 1    Lakehead University  Ontario University Athletics  https://www.trackie.com/usports/tnf/universiti...          NaN            LAKE
 2  Laurentian University  Ontario University Athletics  https://www.trackie.com/usports/tnf/universiti...          NaN            LAUR

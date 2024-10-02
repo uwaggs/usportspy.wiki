@@ -16,7 +16,8 @@ Fetches the rankings of track and field athletes based on gender, seasons, athle
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered track and field athlete rankings. The columns of the returned DataFrame are: Rank, Athlete Name, Athlete Link, University, Performance, YOE, Meet, Meet Link, Placement, Date, Gender, Season, Event, and Recorded Date.
+- `pd.DataFrame`: A DataFrame containing the filtered track and field athlete rankings. The columns of the returned DataFrame are: rank, athlete_name, athlete_link, university, performance, yoe, meet, meet_link, placement, date, gender, season, event, and recorded_date.
+
 
 #### Example:
 ```python
@@ -28,14 +29,15 @@ print(rankings.head())
 ```
 Expected output:
 ```
-     Rank     Athlete Name                                  Athlete Link University Performance  YOE  ... Placement        Date Gender     Season     Event        Recorded Date
-1775    1  Andre Azonwanna  /usports/tnf/athletes/andre-azonwanna/10118/       GUEL        6.75  1.0  ...         1  03/05/2020    men  2019/2020  60-meter  07/19/2024-22:21:14
-1776    1   Praise Olatoke    /usports/tnf/athletes/praise-olatoke/9401/       TRIN        6.75  2.0  ...         2  03/05/2020    men  2019/2020  60-meter  07/19/2024-22:21:14
-1777    3   Keysean Powell   /usports/tnf/athletes/keysean-powell/10091/       YORK        6.77  2.0  ...         1  02/21/2020    men  2019/2020  60-meter  07/19/2024-22:21:14
-1778    4  Tremaine Harris  /usports/tnf/athletes/tremaine-harris/10122/       GUEL        6.78  1.0  ...         2  01/10/2020    men  2019/2020  60-meter  07/19/2024-22:21:14
-1779    5    Karson Lehner     /usports/tnf/athletes/karson-lehner/7366/       SASK        6.80  3.0  ...         3  03/05/2020    men  2019/2020  60-meter  07/19/2024-22:21:14
+     rank     athlete_name                                  athlete_link university performance  ...        date gender     season     event        recorded_date
+1775    1  Andre Azonwanna  /usports/tnf/athletes/andre-azonwanna/10118/       GUEL        6.75  ...  03/05/2020    men  2019/2020  60-meter  09/01/2024-20:34:43
+1776    1   Praise Olatoke    /usports/tnf/athletes/praise-olatoke/9401/       TRIN        6.75  ...  03/05/2020    men  2019/2020  60-meter  09/01/2024-20:34:43
+1777    3   Keysean Powell   /usports/tnf/athletes/keysean-powell/10091/       YORK        6.77  ...  02/21/2020    men  2019/2020  60-meter  09/01/2024-20:34:43
+1778    4  Tremaine Harris  /usports/tnf/athletes/tremaine-harris/10122/       GUEL        6.78  ...  01/10/2020    men  2019/2020  60-meter  09/01/2024-20:34:43
+1779    5    Karson Lehner     /usports/tnf/athletes/karson-lehner/7366/       SASK        6.80  ...  03/05/2020    men  2019/2020  60-meter  09/01/2024-20:34:43
 
 [5 rows x 14 columns]
+
 ```
 
 
@@ -50,7 +52,7 @@ Fetches the rankings of track and field teams based on gender, seasons, and univ
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered track and field team rankings. The columns of the returned DataFrame are: Season, Gender, Ranking, University, PTS, and Recorded Date.
+- `pd.DataFrame`: A DataFrame containing the filtered track and field team rankings. The columns of the returned DataFrame are: season, gender, ranking, university, pts, and recorded_date.
 
 #### Example:
 ```python
@@ -62,7 +64,7 @@ print(team_rankings.head())
 ```
 Expected output:
 ```
-       Season Gender  Ranking    University    PTS        Recorded Date
+       season gender  ranking    university    pts        recorded_date
 10  2023/2024  Women        1       Western  120.5  07/19/2024-23:15:02
 11  2023/2024  Women        2        Guelph  118.5  07/19/2024-23:15:02
 12  2023/2024  Women        3  Saskatchewan   96.0  07/19/2024-23:15:02
@@ -80,7 +82,7 @@ Fetches the rosters of track and field teams based on gender, seasons, and unive
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered track and field team rosters. The columns of the returned DataFrame are: University, Name, Sex, Birthday, Program/Position, Eligibility, Hometown, Type, and Recorded Date.
+- `pd.DataFrame`: A DataFrame containing the filtered track and field team rosters. The columns of the returned DataFrame are: university, name, sex, birthday, program_position, eligibility, hometown, type, and recorded_date.
 
 #### Example:
 ```python
@@ -92,7 +94,7 @@ print(rosters.head())
 ```
 Expected output:
 ```
-         University              Name Sex Birthday                          Program/Position  Eligibility            Hometown     Type        Recorded Date
+         university              name sex birthday                          program_position  eligibility            hometown     type        recorded_date
 0  Brock University     Spencer House   M      NaN                                     Coach          NaN           Saskatoon  Support  07/19/2024-22:33:56
 1  Brock University       Kevin Moore   M      NaN                           Assistant Coach          NaN  St. Catharines, ON  Support  07/19/2024-22:33:56
 2  Brock University    Morris Agyeman   M     2005                                       NaN          1.0                 NaN  Athlete  07/19/2024-22:33:56
@@ -109,7 +111,7 @@ Fetches the meet results of track and field events based on seasons and universi
 - `universities` (list of str, optional): List of universities to filter by. If nothing is provided, data for all universities will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the filtered track and field meet results. The columns of the returned DataFrame are: Date, Name, Location, and Results.
+- `pd.DataFrame`: A DataFrame containing the filtered track and field meet results. The columns of the returned DataFrame are: date, name, location, and results.
 
 #### Example:
 ```python
@@ -121,7 +123,7 @@ print(meet_results.head())
 ```
 Expected output:
 ```
-            Date                              Name       Location                                         Results
+            date                              name       location                                         results
 1005  12/17/2022                Santa Claus Throws  Saskatoon, SK               /results/santa-claus-throws/9137/
 1006  12/17/2022                La Derniere Chance    Moncton, NB               /results/la-derniere-chance/9138/
 1007  12/17/2022  Bolton Pole Vault Indoor Meet #1     Bolton, ON  /results/bolton-pole-vault-indoor-meet-1/9140/
@@ -137,7 +139,7 @@ Fetches the list of universities that have track and field teams.
 - None
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the list of universities with track and field teams. The columns of the returned DataFrame are: University, Conference, Link, Team Version, and Athlete Version.
+- `pd.DataFrame`: A DataFrame containing the list of universities with track and field teams. The columns of the returned DataFrame are: university, conference, link, team_version, and athlete_version.
 
 #### Example:
 ```python
@@ -149,7 +151,7 @@ print(universities.head())
 ```
 Expected output:
 ```
-              University                    Conference                                               Link Team Version Athlete Version
+              university                    conference                                               link team_version athlete_version
 0       Brock University  Ontario University Athletics  https://www.trackie.com/usports/tnf/universiti...          NaN            BROC
 1    Lakehead University  Ontario University Athletics  https://www.trackie.com/usports/tnf/universiti...          NaN            LAKE
 2  Laurentian University  Ontario University Athletics  https://www.trackie.com/usports/tnf/universiti...          NaN            LAUR
