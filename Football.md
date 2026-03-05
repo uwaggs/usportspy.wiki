@@ -218,4 +218,59 @@ Expected output:
 3   2  02:19  Ottawa - J. Britton-Bail 3 yd run. (Campbell F...          14          10  Waterloo    Ottawa  20191026_u0mq  2019-20           p
 4   2  00:17  Ottawa - Campbell Fair 26 yd field goal. Drive...          14          13  Waterloo    Ottawa  20191026_u0mq  2019-20           p
 ```
+### `fb_get_drive_summaries`
 
+Fetches the Football drive summaries for specified seasons.
+
+#### Parameters:
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
+
+#### Returns:
+- `pd.DataFrame`: A DataFrame containing the Football drive summaries. The columns of the returned DataFrame are: team, quarter, start possessions,  began,  plays,  yards, result, drive_id, date and sport.
+
+#### Example:
+```python
+from usportspy import fb_get_drive_summaries
+
+# Get drive summaries for male Football for seasons 2019 and 2021
+drive_summaries = fb_get_drive_summaries("m", [2019, 2021])
+print(drive_summaries.head())
+```
+Expected output:
+```
+       team quarter     start possessions  began  plays  yards result  drive_id        date  sport                                               link        game_id   season                                               path
+0  Bishop's       1  15:00:00    01:22:00  BIS32      3     -4  DOWNS         1  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
+1    Acadia       1  13:38:00    01:28:00  BIS28      3      2     FG         2  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
+2  Bishop's       1  12:10:00    00:57:00  BIS35      2     -3   PUNT         3  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
+3    Acadia       1  11:13:00    01:39:00  ACA53      4     17  DOWNS         4  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
+4  Bishop's       1  09:34:00    02:01:00  BIS40      4     18   PUNT         5  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
+
+```
+### `fb_get_team`
+
+Fetches the Football team data for specified seasons.
+
+#### Parameters:
+- `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
+
+#### Returns:
+- `pd.DataFrame`: A DataFrame containing the Football team data. The columns of the returned DataFrame are: team, first_downs, passing, rushing, penalty, total_offense, total_offensive_plays, average_gain_per_play, net_yards_passing, completions, attempts, net_yards_per_pass_play, number_of_sacked, yards_lost_from_sacked, had_intercepted, net_yards_rushing, rushing_attempts, average_gain_per_rush, number_of_punts, yards_punted, average, total_return_yards, number_of_punt_returns, yards_from_punt_returns, number_of_kickoff_returns, yards_from_kickoff_returns, number_of_interception_returns, yards_from_interception_returns, number_of_penalties, yards_from_penalties, fumbles_number, fumbles_lost, number_of_sacks, yards_lost_from_sacks, number_of_interceptions, yards_from_interceptions, time_of_possession, date, sport, link, game_id, season and path.
+
+#### Example:
+```python
+from usportspy import fb_get_pbp
+
+# Get team data for male Football for seasons 2019 and 2021
+team_data = fb_get_team("m", [2019, 2021])
+print(team_data.head())
+```
+Expected output:
+            team  first_downs  passing  ...        game_id   season                                    path
+0       Bishop's            9        7  ...  20191109_s0sm  2019-20  data/fball_team/fball_team_2019-20.csv
+1         Acadia           26       12  ...  20191109_s0sm  2019-20  data/fball_team/fball_team_2019-20.csv
+2        Alberta           23       14  ...  20191102_65am  2019-20  data/fball_team/fball_team_2019-20.csv
+3   Saskatchewan           26       17  ...  20191102_65am  2019-20  data/fball_team/fball_team_2019-20.csv
+4  Mount Allison           16        9  ...  20191102_k2tw  2019-20  data/fball_team/fball_team_2019-20.csv
+```
