@@ -267,6 +267,7 @@ team_data = fb_get_team("m", [2019, 2021])
 print(team_data.head())
 ```
 Expected output:
+```
             team  first_downs  passing  ...        game_id   season                                    path
 0       Bishop's            9        7  ...  20191109_s0sm  2019-20  data/fball_team/fball_team_2019-20.csv
 1         Acadia           26       12  ...  20191109_s0sm  2019-20  data/fball_team/fball_team_2019-20.csv
