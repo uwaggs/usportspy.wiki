@@ -10,7 +10,7 @@ Fetches the ice hockey schedule for the specified gender.
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the ice hockey schedule. The columns of the returned DataFrame are: league, season, game_id, date, exhibition, conference, playoffs, championship, home_team, away_team, home_score, away_score, game_link.
+- `pd.DataFrame`: A DataFrame containing the ice hockey schedule. The columns of the returned DataFrame are: `league`, `season`, `game_id`, `date`, `exhibition`, `conference`, `playoffs`, `championship`, `home_team`, `away_team`, `home_score`, `away_score`, `game_link`.
 
 #### Example:
 ```python
@@ -41,7 +41,7 @@ Fetches the player box score data for ice hockey players over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: team, jersey_number, player, position, goals, assists, plus_minus, shots, faceoffs_won, faceoffs_total, penalty_minutes, goals_allowed, minutes_played, saves, shots_against, starter_status, player_links, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the player box scores.
 
 #### Example:
 ```python
@@ -53,14 +53,20 @@ print(male_player_box_score.head())
 ```
 Expected output:
 ```
-      team jersey_number              player position  goals  assists  ...  player_links        date  sport                                               link        game_id   season
-0  Moncton             4         Danick Crte        d    0.0      1.0  ...           NaN  2019-09-14   mice  https://en.usports.ca/sports/mice/2019-20/boxs...  20190914_2h0g  2019-20
-1     StFX             5        Michael Kemp        d    0.0      0.0  ...           NaN  2019-09-14   mice  https://en.usports.ca/sports/mice/2019-20/boxs...  20190914_2h0g  2019-20
-2  Moncton             7       Robbie Graham       lw    1.0      0.0  ...           NaN  2019-09-14   mice  https://en.usports.ca/sports/mice/2019-20/boxs...  20190914_2h0g  2019-20
-3     StFX             8  Olivier Desjardins      NaN    0.0      0.0  ...           NaN  2019-09-14   mice  https://en.usports.ca/sports/mice/2019-20/boxs...  20190914_2h0g  2019-20
-4  Moncton             9   Alexandre Bernier      NaN    0.0      1.0  ...           NaN  2019-09-14   mice  https://en.usports.ca/sports/mice/2019-20/boxs...  20190914_2h0g  2019-20
-
-[5 rows x 22 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/icehockey.py", line 61, in ice_hockey_get_player_box_score
+    h.validate_season(f"{prefix}_player_box", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -74,7 +80,7 @@ Fetches the play-by-play (PBP) data for ice hockey games over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: player, time, period, event, description, result, save, save_player, faceoff_player_one, faceoff_player_two, primary_assist, secondary_assist, event_two, shot_block_by, teams, penalty_reason, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the play-by-play data.
 
 #### Example:
 ```python
@@ -86,12 +92,18 @@ print(female_pbp.head())
 ```
 Expected output:
 ```
-              player   time period      event  ... sport                                               link        game_id   season
-0  Alexandra Lehmann  00:00    1st  at goalie  ...  wice  https://en.usports.ca/sports/wice/2019-20/boxs...  20190919_xeu9  2019-20
-1    Kendra Woodland  00:00    1st  at goalie  ...  wice  https://en.usports.ca/sports/wice/2019-20/boxs...  20190919_xeu9  2019-20
-2                NaN  00:00    1st    faceoff  ...  wice  https://en.usports.ca/sports/wice/2019-20/boxs...  20190919_xeu9  2019-20
-3    Alayna Wagstaff  01:43    1st       shot  ...  wice  https://en.usports.ca/sports/wice/2019-20/boxs...  20190919_xeu9  2019-20
-4       Megan Wilson  06:24    1st       shot  ...  wice  https://en.usports.ca/sports/wice/2019-20/boxs...  20190919_xeu9  2019-20
-
-[5 rows x 21 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/icehockey.py", line 89, in ice_hockey_get_pbp
+    h.validate_season(f"{prefix}_pbp", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```

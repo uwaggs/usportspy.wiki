@@ -10,7 +10,7 @@ Fetches the Football schedule based on gender.
 - `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: league, season, game_id, date, exhibition, conference, playoffs, championship, home_team, away_team, home_score, away_score, game_link.
+- `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: `league`, `season`, `game_id`, `date`, `exhibition`, `conference`, `playoffs`, `championship`, `home_team`, `away_team`, `home_score`, `away_score`, `game_link`.
 
 #### Example:
 ```python
@@ -43,7 +43,7 @@ Fetches the Football returns data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football returns data. The columns of the returned DataFrame are: player, team, team_status, return_type, number, yards, average, longest, touchdowns, player_links, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the Football returns data.
 
 #### Example:
 ```python
@@ -55,14 +55,20 @@ print(returns_data.head())
 ```
 Expected output:
 ```
-            player          team team_status      return_type  number  ...        date  sport                                               link        game_id   season
-0  Alexander-Amour  Saint Mary's        away  kickoff_returns       1  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-1  Shedler Fervius  Saint Mary's        away  kickoff_returns       1  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-2    Zacchary Kuhn          StFX        home  kickoff_returns       2  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-3     Isaac Fagnan          StFX        home  kickoff_returns       2  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-4  Shedler Fervius  Saint Mary's        away     punt_returns       5  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-
-[5 rows x 15 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 38, in fb_get_returns
+    h.validate_season("fball_returns", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -76,7 +82,7 @@ Fetches the Football offence data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football offence data. The columns of the returned DataFrame are: player, team, team_status, passing_completions, passing_attempts, passing_yards, passing_longest, passing_touchdowns, passing_interceptions, passing_rtg, rushing_attempts, rushing_yards, rushing_average, rushing_longest, rushing_touchdowns, receiving_receptions, receiving_yards, receiving_average, receiving_longest, receiving_touchdowns, fumble_number, fumbles_lost, player_links, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the Football offence data.
 
 #### Example:
 ```python
@@ -88,14 +94,20 @@ print(offence_data.head())
 ```
 Expected output:
 ```
-          player          team team_status  passing_completions  passing_attempts  ...        date  sport                                               link        game_id   season
-0      Josh Shim  Saint Mary's        away                 15.0              16.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-1  Avery Clayton  Saint Mary's        away                 11.0              15.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-2       Zee Rana  Saint Mary's        away                  2.0               5.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-3      JJ Stairs  Saint Mary's        away                  0.0               1.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-4  Bailey Wasdal          StFX        home                  6.0               8.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-
-[5 rows x 28 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 68, in fb_get_offence
+    h.validate_season("fball_offence", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -109,7 +121,7 @@ Fetches the Football defence data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football defence data. The columns of the returned DataFrame are: number, player, solo, sack_assists, total, sacks, sack_yards, tackles_for_loss, tackles_for_loss_yards, forced_fumbles, fumble_recovery, fumble_recovery_yards_gained, interceptions, interception_yards_gained, passes_broken_up, blocked_kicks, quarterback_hurries, team, player_links, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the Football defence data.
 
 #### Example:
 ```python
@@ -121,14 +133,20 @@ print(defence_data.head())
 ```
 Expected output:
 ```
-  number            player  solo  sack_assists  total  ...        date  sport                                               link        game_id   season
-0     47     Brandon Kohls     4             2    5.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-1     99  Adrien Grant Jr.     2             5    4.5  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-2     24      Dustin Magee     4             0    4.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-3      6     Jean-Loescher     3             1    3.5  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-4     29     Adrian Greene     3             0    3.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-
-[5 rows x 24 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 98, in fb_get_defence
+    h.validate_season("fball_defence", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -142,7 +160,7 @@ Fetches the Football kicking data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football kicking data. The columns of the returned DataFrame are: player, team, team_status, action_type, field_goals_made, field_goals_attempted, longest, extra_points_made, extra_points_attempted, return_yards, points, number, yards, average, touchbacks, inside_20, out_of_bounds, player_links, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the Football kicking data.
 
 #### Example:
 ```python
@@ -154,14 +172,20 @@ print(kicking_data.head())
 ```
 Expected output:
 ```
-        player          team team_status action_type  field_goals_made  ...        date  sport                                               link        game_id   season
-0   Brian Hope  Saint Mary's        away     kicking               2.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-1  William Fay          StFX        home     kicking               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-2   Brian Hope  Saint Mary's        away    kickoffs               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-3  William Fay          StFX        home    kickoffs               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-4   Brian Hope  Saint Mary's        away     punting               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-
-[5 rows x 23 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 128, in fb_get_kicking
+    h.validate_season("fball_kicking", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -175,7 +199,7 @@ Fetches the Football play-by-play data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football play-by-play data. The columns of the returned DataFrame are: down, drive_start, yards_for_next_down, yardline, side_of_field, description, quarter, team, drive_id, kick, kickoff, punt, pass_complete, pass_incomplete, rush, sack, fumble, fumble_forced, touchdown, timeout, penalty, intercepted, fumble_recovered, rouge_point, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the Football play-by-play data.
 
 #### Example:
 ```python
@@ -187,14 +211,20 @@ print(pbp_data.head())
 ```
 Expected output:
 ```
-   down  drive_start yards_for_next_down yardline  side_of_field  ...        date  sport                                               link        game_id   season
-0   1.0          NaN                  10      SMU           45.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-1   1.0          NaN                  10      SMU           45.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-2   NaN          NaN                 NaN      NaN            NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-3   NaN        900.0                 NaN      NaN            NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-4   1.0        900.0                  10     STFX           21.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-
-[5 rows x 29 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 158, in fb_get_pbp
+    h.validate_season("fball_pbp", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -208,7 +238,7 @@ Fetches the Football scoring summaries for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football scoring summaries. The columns of the returned DataFrame are: prd, time, team, player, yards, play_type, extra_points, passer, away_score, home_score, date, sport, link, game_id, season.
+- `pd.DataFrame`: A DataFrame containing the Football scoring summaries.
 
 #### Example:
 ```python
@@ -220,14 +250,20 @@ print(scoring_summaries.head())
 ```
 Expected output:
 ```
-   prd  time          team                              player  yards  ...        date  sport                                               link        game_id   season
-0  1.0   555  Saint Mary's                          Brian Hope  27 yd  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-1  1.0   299  Saint Mary's                          Brian Hope    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-2  2.0   865  Saint Mary's  Brian Hope field goal attempt from    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-3  2.0    14  Saint Mary's  Brian Hope field goal attempt from    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-4  3.0   635  Saint Mary's  Brian Hope field goal attempt from    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
-
-[5 rows x 15 columns]
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 188, in fb_get_scoring_summaries
+    h.validate_season("fball_scoring_summaries", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -258,8 +294,15 @@ Traceback (most recent call last):
   File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
     exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 1, in <module>
-ImportError: cannot import name 'fb_get_drive_summaries' from 'usportspy' (/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/__init__.py)
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 245, in fb_get_drive_summaries
+    h.validate_season("fball_drive_summaries", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
 
 ---
@@ -290,6 +333,13 @@ Traceback (most recent call last):
   File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
     exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 1, in <module>
-ImportError: cannot import name 'fb_get_team' from 'usportspy' (/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/__init__.py)
+  File "<docgen>", line 4, in <module>
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/football.py", line 217, in fb_get_team
+    h.validate_season("fball_team", seasons)
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
+    a_seasons = available_seasons(tag)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
+    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
+Exception: Failed to retrieve release data: 403 rate limit exceeded
 ```
