@@ -2,8 +2,6 @@
 
 The `usportspy` package offers functions to retrieve various data related to Soccer, including schedules, team and player box scores, and play-by-play data.
 
-## Functions
-
 ### `soccer_get_schedule`
 
 Fetches the schedule for Soccer games based on gender.
@@ -12,8 +10,7 @@ Fetches the schedule for Soccer games based on gender.
 - `gender` (str): Must be `"m"` or `"w"`.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the schedule for Soccer games. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
-
+- `pd.DataFrame`: A DataFrame containing the schedule for Soccer games. The columns of the returned DataFrame are: league, season, game_id, date, exhibition, conference, playoffs, championship, home_team, away_team, home_score, away_score, game_link.
 
 #### Example:
 ```python
@@ -29,22 +26,21 @@ print(schedule_female.head())
 ```
 Expected output:
 ```
-      date      away  away_score       home  home_score       status             notes        month box_scores  conference  division  exhibition  postseason   season
-0  Sat. 17   Moncton         NaN       StFX         NaN  3:00 PM ADT  (Non-Conference)  August 2024        NaN           0         0           1           0  2024-25
-1  Sun. 18    Acadia         NaN  Concordia         NaN          TBA               NaN  August 2024        NaN           0         0           0           0  2024-25
-2  Thu. 22  Memorial         NaN  Concordia         NaN          TBA               NaN  August 2024        NaN           0         0           0           0  2024-25
-3  Fri. 23    Algoma         NaN     Acadia         NaN  6:00 PM ADT      (Pre-Season)  August 2024        NaN           0         0           1           0  2024-25
-4  Fri. 23      UNBC         NaN        UFV         NaN  6:00 PM PDT               NaN  August 2024        NaN           1         0           0           0  2024-25
-
-
-      date        away  away_score         home  home_score        status             notes        month box_scores  conference  division  exhibition  postseason   season
-0   Wed. 7     MacEwan         NaN  Mount Royal         NaN   2:00 PM MDT               NaN  August 2024        NaN           0         0           1           0  2024-25
-1  Tue. 13        UNBC         NaN      MacEwan         NaN  11:00 AM MDT               NaN  August 2024        NaN           0         0           1           0  2024-25
-2  Wed. 14  Lethbridge         NaN      MacEwan         NaN   4:00 PM MDT               NaN  August 2024        NaN           0         0           1           0  2024-25
-3  Sat. 17     Moncton         NaN         StFX         NaN   5:00 PM ADT  (Non-Conference)  August 2024        NaN           0         0           1           0  2024-25
-4  Mon. 19     Queen's         NaN    Concordia         NaN           TBA               NaN  August 2024        NaN           0         0           0           0  2024-25
+  league   season game_id        date  exhibition  conference  playoffs  championship          home_team          away_team  home_score  away_score game_link
+0   msoc  2010-11     NaN  2010-08-18        True       False     False         False       saskatchewan  mountroyalcollege         1.0         0.0       NaN
+1   msoc  2010-11     NaN  2010-08-18        True       False     False         False    seattle-pacific     trinitywestern         0.0         1.0       NaN
+2   msoc  2010-11     NaN  2010-08-20        True       False     False         False  westernwashington                ubc         0.0         2.0       NaN
+3   msoc  2010-11     NaN  2010-08-21        True       False     False         False                ubc       ubc-okanagan         4.0         1.0       NaN
+4   msoc  2010-11     NaN  2010-08-21        True       False     False         False                ufv           capilano         7.0         2.0       NaN
+  league   season game_id        date  exhibition  conference  playoffs  championship          home_team       away_team  home_score  away_score game_link
+0   wsoc  2010-11     NaN  2010-08-15        True       False     False         False            seattle  trinitywestern         2.0         1.0       NaN
+1   wsoc  2010-11     NaN  2010-08-15        True       False     False         False        ubcokanagan             ubc         0.0         6.0       NaN
+2   wsoc  2010-11     NaN  2010-08-16        True       False     False         False  westernwashington  trinitywestern         2.0         1.0       NaN
+3   wsoc  2010-11     NaN  2010-08-18        True       False     False         False     trinitywestern    saintmartins         3.0         1.0       NaN
+4   wsoc  2010-11     NaN  2010-08-18        True       False     False         False                ubc  langaracollege         6.0         0.0       NaN
 ```
 
+---
 
 ### `soccer_get_team_box_score`
 
@@ -55,7 +51,7 @@ Fetches the team box scores for Soccer games based on gender and seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the team box scores for the specified seasons. The columns of the returned DataFrame are: team, goals_1, goals_2, goals_total, shots_1, shots_2, shots_total, saves_1, saves_2, saves_total, fouls_1, fouls_2, fouls_total, corners_1, corners_2, corners_total, game_date, game_id, goals_ot, goals_2ot, shots_ot, shots_2ot, saves_ot, saves_2ot, fouls_ot, fouls_2ot, corners_ot, corners_2ot, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the team box scores for the specified seasons. The columns of the returned DataFrame are: team, half, shots, saves, corner_kicks, fouls, team_status, date, sport, link, game_id, season, path.
 
 #### Example:
 ```python
@@ -71,25 +67,23 @@ print(team_box_scores_female.head())
 ```
 Expected output:
 ```
-           team  goals_1  goals_2  goals_total  shots_1  shots_2  shots_total  saves_1  saves_2  ...  shots_2ot  saves_ot  saves_2ot  fouls_ot  fouls_2ot  corners_ot  corners_2ot   season season_type
-0  Ontario Tech        1      0.0            1        3      7.0           10        3      2.0  ...        NaN       NaN        NaN       NaN        NaN         NaN          NaN  2019-20           p
-1       Queen's        0      0.0            0        4      3.0            7        2      4.0  ...        NaN       NaN        NaN       NaN        NaN         NaN          NaN  2019-20           p
-2     Nipissing        0      0.0            0        3      4.0            7        1      4.0  ...        NaN       NaN        NaN       NaN        NaN         NaN          NaN  2019-20           p
-3       Toronto        3      3.0            6        6      9.0           15        0      4.0  ...        NaN       NaN        NaN       NaN        NaN         NaN          NaN  2019-20           p
-4      McMaster        2      0.0            3        4      2.0            8        1      1.0  ...        1.0       0.0        2.0       1.0        3.0         0.0          0.0  2019-20           p
+              team  half  shots  saves  corner_kicks  fouls team_status        date sport                                               link        game_id   season path
+0  Thompson Rivers   1.0      1      1             0      4        away  2019-10-26  msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+1  Thompson Rivers   2.0      3      3             1      6        away  2019-10-26  msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+2      Mount Royal   1.0      7      0             1      8        home  2019-10-26  msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+3      Mount Royal   2.0      8      2             2      5        home  2019-10-26  msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+4         McMaster   1.0      0      0             0      0        away  2019-10-27  msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191027_i7yt  2019-20  NaN
+         date sport                                               link        game_id  ... corner_kicks fouls  team_status                                          path
+0  2019-11-01  wsoc  https://en.usports.ca/sports/wsoc/2019-20p/box...  20191101_mddg  ...            1     2         away  data/wsoc_team_box/wsoc_team_box_2019-20.csv
+1  2019-11-01  wsoc  https://en.usports.ca/sports/wsoc/2019-20p/box...  20191101_mddg  ...            2     0         away  data/wsoc_team_box/wsoc_team_box_2019-20.csv
+2  2019-11-01  wsoc  https://en.usports.ca/sports/wsoc/2019-20p/box...  20191101_mddg  ...            1     2         home  data/wsoc_team_box/wsoc_team_box_2019-20.csv
+3  2019-11-01  wsoc  https://en.usports.ca/sports/wsoc/2019-20p/box...  20191101_mddg  ...            1     2         home  data/wsoc_team_box/wsoc_team_box_2019-20.csv
+4  2019-11-03  wsoc  https://en.usports.ca/sports/wsoc/2019-20p/box...  20191103_ssk2  ...            4     2         away  data/wsoc_team_box/wsoc_team_box_2019-20.csv
 
-[5 rows x 30 columns]
-
-
-        team  goals_1  goals_2  goals_total  shots_1  shots_2  shots_total  saves_1  saves_2  ...  goals_2ot  shots_ot  shots_2ot  saves_ot saves_2ot  fouls_ot  fouls_2ot   season  season_type
-0      Brock        0      0.0            0        3      4.0            7        5      1.0  ...        NaN       NaN        NaN       NaN       NaN       NaN        NaN  2019-20            p
-1   McMaster        0      1.0            1       13      6.0           19        0      1.0  ...        NaN       NaN        NaN       NaN       NaN       NaN        NaN  2019-20            p
-2  Nipissing        0      0.0            0        3      4.0            9        3      2.0  ...        0.0       1.0        1.0       4.0       0.0       2.0        0.0  2019-20            p
-3    Ryerson        0      0.0            0        4      3.0           11        1      3.0  ...        0.0       4.0        0.0       1.0       0.0       2.0        2.0  2019-20            p
-4   Waterloo        0      0.0            0        3      7.0           10        5      2.0  ...        NaN       NaN        NaN       NaN       NaN       NaN        NaN  2019-20            p
-
-[5 rows x 24 columns]
+[5 rows x 13 columns]
 ```
+
+---
 
 ### `soccer_get_player_box_score`
 
@@ -100,7 +94,7 @@ Fetches the player box scores for Soccer games based on gender and seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores for the specified seasons. The columns of the returned DataFrame are: player, sh, sog, g, a, min, yellow_card, red_card, player_links, game_id, sog_against, ga, sv, game_date, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the player box scores for the specified seasons. The columns of the returned DataFrame are: jersey, position, name, team, shots, shots_on_goal, goals, assists, shots_on_goal_against, goals_against, saves, minutes_played, card_type, card_time_received, player_links, team_status, date, sport, link, game_id, season, card_two_type, card_two_time_received, card_three_type, card_three_time_received, path.
 
 #### Example:
 ```python
@@ -116,21 +110,25 @@ print(player_box_scores_female.head())
 ```
 Expected output:
 ```
-            player  sh  sog  g  a  min  yellow_card  red_card                                       player_links        game_id  sog_against   ga   sv game_date   season season_type
-0   Adrian Butters   0    0  0  0    0            0         0  /sports/msoc/2019-20p/boxscores/20191023_rxx2....  20191023_rxx2          NaN  NaN  NaN       NaN  2019-20           p
-1       Alex Jones   0    0  0  0   90            0         0  /sports/msoc/2019-20p/boxscores/20191023_rxx2....  20191023_rxx2          5.0  1.0  4.0       NaN  2019-20           p
-2    Braeden Levac   0    0  0  0   14            0         0  /sports/msoc/2019-20p/boxscores/20191023_rxx2....  20191023_rxx2          NaN  NaN  NaN       NaN  2019-20           p
-3  Cameron Wallace   0    0  0  0   69            0         0  /sports/msoc/2019-20p/boxscores/20191023_rxx2....  20191023_rxx2          NaN  NaN  NaN       NaN  2019-20           p
-4        Hyung lee   2    1  0  0   31            1         0  /sports/msoc/2019-20p/boxscores/20191023_rxx2....  20191023_rxx2          NaN  NaN  NaN       NaN  2019-20           p
+   jersey position              name             team  shots  shots_on_goal  ...   season  card_two_type  card_two_time_received  card_three_type  card_three_time_received  path
+0     1.0       gk   Jackson Gardner  Thompson Rivers      0              0  ...  2019-20            NaN                     NaN              NaN                       NaN   NaN
+1     2.0        d      Jan Pirretas  Thompson Rivers      0              0  ...  2019-20            NaN                     NaN              NaN                       NaN   NaN
+2     4.0        d       Josh Banton  Thompson Rivers      0              0  ...  2019-20            NaN                     NaN              NaN                       NaN   NaN
+3     7.0        m  Justin Donaldson  Thompson Rivers      0              0  ...  2019-20            NaN                     NaN              NaN                       NaN   NaN
+4     8.0        d     Callum Etches  Thompson Rivers      0              0  ...  2019-20            NaN                     NaN              NaN                       NaN   NaN
 
+[5 rows x 26 columns]
+   jersey position             name     team  shots  shots_on_goal  goals  ...  card_two_time_received  card_three_type  card_three_time_received  _43  _44 _45 path
+0     NaN      NaN             Team  MacEwan      0              0      0  ...                     NaN              NaN                       NaN  NaN  NaN NaN  NaN
+1     2.0      NaN    Megan Lemoine  MacEwan      1              0      0  ...                     NaN              NaN                       NaN  NaN  NaN NaN  NaN
+2     3.0      NaN      Anna McPhee  MacEwan      1              0      0  ...                     NaN              NaN                       NaN  NaN  NaN NaN  NaN
+3     5.0      NaN   Jamie Erickson  MacEwan      1              1      0  ...                     NaN              NaN                       NaN  NaN  NaN NaN  NaN
+4     6.0      NaN  Kaylin Hermautz  MacEwan      0              0      0  ...                     NaN              NaN                       NaN  NaN  NaN NaN  NaN
 
-             player  sh  sog  g  a  min  yellow_card  red_card                                       player_links        game_id  sog_against  ga  sv game_date  ds   season season_type
-0   Adriana Kanisek   0    0  0  0    0            0         0  /sports/wsoc/2019-20p/boxscores/20191023_6zqn....  20191023_6zqn          NaN NaN NaN       NaN NaN  2019-20           p
-1    Ally Riganelli   0    0  0  0    0            0         0  /sports/wsoc/2019-20p/boxscores/20191023_6zqn....  20191023_6zqn          NaN NaN NaN       NaN NaN  2019-20           p
-2        Amy Froome   1    0  0  0    0            0         0  /sports/wsoc/2019-20p/boxscores/20191023_6zqn....  20191023_6zqn          NaN NaN NaN       NaN NaN  2019-20           p
-3  Cassandra Stirpe   1    0  0  0    0            0         0  /sports/wsoc/2019-20p/boxscores/20191023_6zqn....  20191023_6zqn          NaN NaN NaN       NaN NaN  2019-20           p
-4     Ivana Kanisek   2    0  0  0    0            0         0  /sports/wsoc/2019-20p/boxscores/20191023_6zqn....  20191023_6zqn          NaN NaN NaN       NaN NaN  2019-20           p
+[5 rows x 29 columns]
 ```
+
+---
 
 ### `soccer_get_pbp`
 
@@ -141,7 +139,7 @@ Fetches the play-by-play (PBP) data for Soccer games based on gender and seasons
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data for the specified seasons. The columns of the returned DataFrame are: time, event, game_id, away, home, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the play-by-play data for the specified seasons. The columns of the returned DataFrame are: halves, time, player, substitution, assist_player, save, team_status, score_away, score_home, description, event, action, result, assist, card_type, date, sport, link, game_id, season, path.
 
 #### Example:
 ```python
@@ -157,18 +155,20 @@ print(pbp_female.head())
 ```
 Expected output:
 ```
-    time                                          event        game_id     away          home   season season_type
-0   0:00              Alex Jones at goalie for Queen's.  20191023_rxx2  Queen's  Ontario Tech  2019-20           p
-1   0:00    Nicholas Miller at goalie for Ontario Tech.  20191023_rxx2  Queen's  Ontario Tech  2019-20           p
-2    NaN                          Foul on Ontario Tech.  20191023_rxx2  Queen's  Ontario Tech  2019-20           p
-3    NaN                               Foul on Queen's.  20191023_rxx2  Queen's  Ontario Tech  2019-20           p
-4  11:59  Corner kick by Queen's Matthew Reale [11:59].  20191023_rxx2  Queen's  Ontario Tech  2019-20           p
+   halves  time           player substitution assist_player save  ...        date  sport                                               link        game_id   season path
+0     1.0  0:00  Jackson Gardner          NaN           NaN  NaN  ...  2019-10-26   msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+1     1.0  0:00     Kyran Valley          NaN           NaN  NaN  ...  2019-10-26   msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+2     1.0   NaN              NaN          NaN           NaN  NaN  ...  2019-10-26   msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+3     1.0   NaN              NaN          NaN           NaN  NaN  ...  2019-10-26   msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
+4     1.0  7:02  Miguel Da Rocha          NaN           NaN  NaN  ...  2019-10-26   msoc  https://en.usports.ca/sports/msoc/2019-20p/box...  20191026_d3p9  2019-20  NaN
 
+[5 rows x 21 columns]
+   halves   time                                     player substitution assist_player  ... sport                                               link        game_id   season path
+0     1.0  45:00  Bianca Castillo is starting as the Goalie          NaN           NaN  ...  wsoc  https://en.usports.ca/sports/wsoc/2019-20/boxs...  20190819_lhca  2019-20  NaN
+1     1.0  45:00           Sydney is starting as the Goalie          NaN           NaN  ...  wsoc  https://en.usports.ca/sports/wsoc/2019-20/boxs...  20190819_lhca  2019-20  NaN
+2     1.0  44:23                                        NaN          NaN           NaN  ...  wsoc  https://en.usports.ca/sports/wsoc/2019-20/boxs...  20190819_lhca  2019-20  NaN
+3     1.0  40:43                         Missed Charly goes          NaN           NaN  ...  wsoc  https://en.usports.ca/sports/wsoc/2019-20/boxs...  20190819_lhca  2019-20  NaN
+4     1.0  39:41                     Megan Lemoine Mac Kami          NaN           NaN  ...  wsoc  https://en.usports.ca/sports/wsoc/2019-20/boxs...  20190819_lhca  2019-20  NaN
 
-   time                                           event        game_id     away       home   season season_type
-0  0:00           Elisa Lapadula at goalie for Ryerson.  20191023_fos9  Ryerson  Nipissing  2019-20           p
-1  0:00          Mykaela Volpe at goalie for Nipissing.  20191023_fos9  Ryerson  Nipissing  2019-20           p
-2   NaN                              Foul on Nipissing.  20191023_fos9  Ryerson  Nipissing  2019-20           p
-3  3:28  Corner kick by Nipissing Sarah Matesic [3:28].  20191023_fos9  Ryerson  Nipissing  2019-20           p
-4  8:36                        Offside against Ryerson.  20191023_fos9  Ryerson  Nipissing  2019-20           p
+[5 rows x 21 columns]
 ```

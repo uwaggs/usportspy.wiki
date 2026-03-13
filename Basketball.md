@@ -2,8 +2,6 @@
 
 The `usportspy` package provides various functions to retrieve basketball-related data, such as schedules, team box scores, player box scores, and play-by-play data.
 
-## Functions
-
 ### `basketball_get_schedule`
 
 Fetches the basketball schedule for the specified gender.
@@ -12,7 +10,7 @@ Fetches the basketball schedule for the specified gender.
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the basketball schedule. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
+- `pd.DataFrame`: A DataFrame containing the basketball schedule. The columns of the returned DataFrame are: league, season, game_id, date, exhibition, conference, playoffs, championship, home_team, away_team, home_score, away_score, game_link.
 
 #### Example:
 ```python
@@ -28,24 +26,23 @@ print(female_schedule.head())
 ```
 Expected output:
 ```
-      date                  away  away_score        home  home_score       status notes         month box_scores  conference  division  exhibition  postseason   season
-0  Thu. 24                Guelph         NaN       Brock         NaN  8:00 PM EDT   NaN  October 2024        NaN           1         0           0           0  2024-25
-1  Fri. 25               Toronto         NaN  Laurentian         NaN  8:00 PM EDT   NaN  October 2024        NaN           1         0           0           0  2024-25
-2  Fri. 25  Toronto Metropolitan         NaN   Nipissing         NaN  8:00 PM EDT   NaN  October 2024        NaN           1         0           0           0  2024-25
-3  Fri. 25               Laurier         NaN        York         NaN  8:00 PM EDT   NaN  October 2024        NaN           1         0           0           0  2024-25
-4  Fri. 25               Windsor         NaN      Ottawa         NaN  8:00 PM EDT   NaN  October 2024        NaN           1         0           0           0  2024-25
+  league   season        game_id        date  exhibition  ...  home_team             away_team  home_score away_score                                          game_link
+0   mbkb  2009-10            NaN  2009-09-05        True  ...       york  tennesseechattanooga          71         78                                                NaN
+1   mbkb  2009-10            NaN  2009-10-09        True  ...       york         findlayoilers          66         94                                                NaN
+2   mbkb  2009-10  20091010_3re4  2009-10-10        True  ...      brock               findlay          82         86  https://en.usports.ca/sports/mbkb/2009-10/boxs...
+3   mbkb  2009-10  20091016_bzve  2009-10-16        True  ...      brock             dalhousie          68         79  https://en.usports.ca/sports/mbkb/2009-10/boxs...
+4   mbkb  2009-10  20091017_eu0v  2009-10-17        True  ...      brock              winnipeg          83         86  https://en.usports.ca/sports/mbkb/2009-10/boxs...
 
-
-      date                  away  away_score           home  home_score       status  ...                                         box_scores conference division  exhibition  postseason   season
-0   Tue. 6  South Carolina State        70.0           UQAM        65.0        Final  ...  https://en.usports.ca/sports/wbkb/2024-25/boxs...          0        0           1           0  2024-25
-1   Wed. 7  South Carolina State        69.0          Laval        73.0        Final  ...  https://en.usports.ca/sports/wbkb/2024-25/boxs...          0        0           1           0  2024-25
-2   Thu. 8  South Carolina State         NaN      Concordia         NaN  6:00 PM EDT  ...                                                NaN          0        0           1           0  2024-25
-3  Sat. 17            Assumption         NaN      Concordia         NaN  6:00 PM EDT  ...                                                NaN          0        0           1           0  2024-25
-4  Fri. 20                  StFX         NaN  Mount Allison         NaN          TBA  ...                                                NaN          0        0           1           0  2024-25
-
-[5 rows x 14 columns]
+[5 rows x 13 columns]
+  league   season game_id        date  exhibition  conference  playoffs  championship  home_team         away_team  home_score  away_score game_link
+0   wbkb  2009-10     NaN  2009-10-03        True       False     False         False      brock  niagaraall-stars          84          64       NaN
+1   wbkb  2009-10     NaN  2009-10-09        True       False     False         False       york           western          52          69       NaN
+2   wbkb  2009-10     NaN  2009-10-10        True       False     False         False      brock     senecacollege          80          38       NaN
+3   wbkb  2009-10     NaN  2009-10-16        True       False     False         False      brock              upei          76          51       NaN
+4   wbkb  2009-10     NaN  2009-10-17        True       False     False         False  dalhousie              york          69          54       NaN
 ```
 
+---
 
 ### `basketball_get_team_box_score`
 
@@ -53,11 +50,10 @@ Fetches the team box score data for basketball teams over specified seasons.
 
 #### Parameters:
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
-- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: field_goals_made, field_goals_attempted, field_goal_percentage, three_point_field_goals_made, three_point_field_goals_attempted, three_point_field_goal_percentage, free_throws_made, free_throws_attempted, free_throw_percentage, rebounds, assists, turnovers, points_off_turnovers, second_chance_points, points_in_the_paint, fastbreak_points, bench_points, largest_lead, trends, team_name, game_id, date, q1, q2, q3, q4, total, time_of_largest_lead, ot, x2ot, x3ot, season, and season_type.
-
+- `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: team, field_goals_made, field_goals_attempted, field_goal_percent, three_pointers_made, three_pointers_attempted, three_point_percentage, free_throws_made, free_throws_attempted, free_throw_percent, rebounds, assists, turnovers, points_off_turnovers, second_chance_points, points_in_the_paint, fastbreak_points, bench_points, largest_lead, time_of_largest_lead, ties, lead_changes, team_links, team_status, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -71,29 +67,27 @@ print(male_team_box_score.head())
 female_team_box_score = basketball_get_team_box_score("w", [2018, 2019])
 print(female_team_box_score.head())
 ```
-
 Expected output:
 ```
-   field_goals_made  field_goals_attempted field_goal_percentage  three_point_field_goals_made  three_point_field_goals_attempted  ...  ot  x2ot  x3ot   season  season_type
-0                26                     69                 37.7%                            10                                 29  ... NaN   NaN   NaN  2018-19            p
-1                37                     72                 51.4%                             6                                 23  ... NaN   NaN   NaN  2018-19            p
-2                19                     56                 33.9%                             5                                 18  ... NaN   NaN   NaN  2018-19            p
-3                25                     71                 35.2%                             8                                 29  ... NaN   NaN   NaN  2018-19            p
-4                29                     70                 41.4%                             5                                 19  ... NaN   NaN   NaN  2018-19            p
+          team  field_goals_made  field_goals_attempted  field_goal_percent  ...  sport                                               link        game_id   season
+0  Mississippi                40                     69               0.580  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+1       McGill                18                     63               0.286  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+2      OleMiss                33                     65               0.508  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180806_awdh  2018-19
+3    Concordia                28                     62               0.452  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180806_awdh  2018-19
+4   Cincinnati                25                     58               0.431  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180807_pse7  2018-19
 
-[5 rows x 33 columns]
+[5 rows x 29 columns]
+                     team  field_goals_made  field_goals_attempted  field_goal_percent  ...  sport                                               link        game_id   season
+0  PeoplesRepofChinaUnder                32                     70               0.457  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+1                     UBC                25                     54               0.463  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+2                  Algoma                20                     49               0.408  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180920_g0rt  2018-19
+3                Lakehead                35                     88               0.398  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180920_g0rt  2018-19
+4                  Algoma                17                     54               0.315  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180921_udlr  2018-19
 
-
-   field_goals_made  field_goals_attempted field_goal_percentage  three_point_field_goals_made  three_point_field_goals_attempted  ...  ot  x2ot  x3ot   season  season_type
-0                22                     81                 27.2%                             2                                 20  ... NaN   NaN   NaN  2018-19            p
-1                38                     88                 43.2%                             9                                 25  ... NaN   NaN   NaN  2018-19            p
-2                28                     59                 47.5%                             8                                 17  ... NaN   NaN   NaN  2018-19            p
-3                31                     73                 42.5%                             6                                 18  ... NaN   NaN   NaN  2018-19            p
-4                23                     63                 36.5%                             7                                 18  ... NaN   NaN   NaN  2018-19            p
-
-[5 rows x 33 columns]
+[5 rows x 29 columns]
 ```
 
+---
 
 ### `basketball_get_player_box_score`
 
@@ -101,11 +95,10 @@ Fetches the player box score data for basketball players over specified seasons.
 
 #### Parameters:
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
-- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: player, min, fgm, fga, three_pm, three_pa, ftm, fta, oreb, dreb, reb, ast, stl, blk, to, pf, pts, starter, player_number, player_links, date, game_id, team_name, season, and season_type.
-
+- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: period, team, team_status, role, jersey_number, name, minutes_played, field_goals_made, field_goals_attempted, three_pointers_made, three_pointers_attempted, free_throws_made, free_throws_attempted, offensive_rebounds, defensive_rebounds, total_rebounds, assists, steals, blocks, turnovers, personal_fouls, points, player_links, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -119,28 +112,27 @@ print(male_player_box_score.head())
 female_player_box_score = basketball_get_player_box_score("w", [2018, 2019])
 print(female_player_box_score.head())
 ```
-
 Expected output:
 ```
-           player   min  fgm   fga  three_pm  three_pa  ftm  fta  oreb  dreb   reb  ...   to   pf   pts  starter  player_number  player_links                        date        game_id team_name   season season_type
-0    Keiran Zziwa  23.0  0.0   5.0       0.0       3.0  1.0  2.0   0.0   0.0   0.0  ...  4.0  2.0   1.0        1            1.0           NaN  February 7, 2019  - 7:00pm  20190207_q3pq  Manitoba  2018-19           p
-1  Rashawn Browne  35.0  8.0  17.0       3.0       8.0  4.0  4.0   0.0   3.0   3.0  ...  6.0  1.0  23.0        1            4.0           NaN  February 7, 2019  - 7:00pm  20190207_q3pq  Manitoba  2018-19           p
-2    James Wagner  40.0  5.0  12.0       0.0       2.0  6.0  7.0   5.0   5.0  10.0  ...  1.0  4.0  16.0        1           10.0           NaN  February 7, 2019  - 7:00pm  20190207_q3pq  Manitoba  2018-19           p
-3    Andre Arruda  34.0  6.0  19.0       1.0       6.0  2.0  2.0   3.0   2.0   5.0  ...  2.0  3.0  15.0        1           11.0           NaN  February 7, 2019  - 7:00pm  20190207_q3pq  Manitoba  2018-19           p
-4  Cameron O'Hara  13.0  0.0   2.0       0.0       0.0  0.0  0.0   0.0   2.0   2.0  ...  0.0  0.0   0.0        1           13.0           NaN  February 7, 2019  - 7:00pm  20190207_q3pq  Manitoba  2018-19           p
+    period         team team_status     role  jersey_number  ...        date  sport                                               link        game_id   season
+0  1st Qtr  Mississippi        away  STARTER            0.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+1  1st Qtr  Mississippi        away  STARTER            2.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+2  1st Qtr  Mississippi        away  STARTER            3.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+3  1st Qtr  Mississippi        away  STARTER            4.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+4  1st Qtr  Mississippi        away  STARTER           12.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
 
-[5 rows x 25 columns]
+[5 rows x 28 columns]
+    period                    team team_status     role  jersey_number  ...        date  sport                                               link        game_id   season
+0  1st Qtr  PeoplesRepofChinaUnder        away  STARTER           12.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+1  1st Qtr  PeoplesRepofChinaUnder        away  STARTER           15.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+2  1st Qtr  PeoplesRepofChinaUnder        away  STARTER           16.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+3  1st Qtr  PeoplesRepofChinaUnder        away  STARTER            7.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+4  1st Qtr  PeoplesRepofChinaUnder        away  STARTER            8.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
 
-
-             player   min  fgm   fga  three_pm  three_pa  ftm  fta  oreb  dreb  reb  ...   to   pf   pts  starter  team_name  player_number  player_links                         date        game_id   season season_type
-0    Taylor Randall  31.0  5.0  23.0       0.0       7.0  5.0  5.0   1.0   0.0  1.0  ...  4.0  1.0  15.0        1   Manitoba            3.0           NaN  February 8, 2019  - 6:00 pm  20190208_pfog  2018-19           p
-1     Tianna Mighty  13.0  0.0   2.0       0.0       0.0  0.0  0.0   1.0   1.0  2.0  ...  0.0  2.0   0.0        1   Manitoba            5.0           NaN  February 8, 2019  - 6:00 pm  20190208_pfog  2018-19           p
-2     Emma Thompson  20.0  0.0   5.0       0.0       3.0  0.0  0.0   0.0   2.0  2.0  ...  0.0  2.0   0.0        1   Manitoba            8.0           NaN  February 8, 2019  - 6:00 pm  20190208_pfog  2018-19           p
-3  Nicole Konieczny  33.0  6.0  18.0       1.0       4.0  4.0  6.0   0.0   8.0  8.0  ...  1.0  1.0  17.0        1   Manitoba           10.0           NaN  February 8, 2019  - 6:00 pm  20190208_pfog  2018-19           p
-4     Claire Harvey  21.0  3.0  10.0       0.0       1.0  0.0  1.0   4.0   5.0  9.0  ...  3.0  2.0   6.0        1   Manitoba           11.0           NaN  February 8, 2019  - 6:00 pm  20190208_pfog  2018-19           p
-
-[5 rows x 25 columns]
+[5 rows x 28 columns]
 ```
+
+---
 
 ### `basketball_get_pbp`
 
@@ -148,11 +140,10 @@ Fetches the play-by-play (PBP) data for basketball games over specified seasons.
 
 #### Parameters:
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
-- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: time, away, away_score, home_score, home, quarter, game_id, away_team, home_team, season, and season_type.
-
+- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: quarter, team, team_status, time, away_score, home_score, last_name, first_name, action, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -168,18 +159,20 @@ print(female_pbp.head())
 ```
 Expected output:
 ```
-    time                        away  away_score  home_score                             home quarter        game_id away_team home_team   season season_type
-0  09:51                         NaN           0           2  AMBANZA,NARCISSE made jump shot     1st  20190207_q3pq  Manitoba  Winnipeg  2018-19           p
-1  09:45    Turnover by ARRUDA,ANDRE           0           2                              NaN     1st  20190207_q3pq  Manitoba  Winnipeg  2018-19           p
-2  09:43                         NaN           0           2             Steal by TARVER,SEAN     1st  20190207_q3pq  Manitoba  Winnipeg  2018-19           p
-3  09:30                         NaN           0           4  AMBANZA,NARCISSE made jump shot     1st  20190207_q3pq  Manitoba  Winnipeg  2018-19           p
-4  09:28  Turnover by BROWNE,RASHAWN           0           4                              NaN     1st  20190207_q3pq  Manitoba  Winnipeg  2018-19           p
+  quarter         team team_status   time  away_score  ...        date sport                                               link        game_id   season
+0       1  Mississippi        away  10:00         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+1       1       McGill        home  10:00         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+2       1       McGill        home  10:00         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+3       1  Mississippi        away  09:57         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+4       1  Mississippi        away  09:44         2.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
 
+[5 rows x 14 columns]
+  quarter                    team team_status   time  away_score  ...        date sport                                               link        game_id   season
+0       1  PeoplesRepofChinaUnder        away  09:45         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+1       1                     UBC        home  09:45         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+2       1  PeoplesRepofChinaUnder        away  09:27         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+3       1                     UBC        home  09:27         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+4       1                     UBC        home  09:27         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
 
-    time away  away_score  home_score                                     home quarter        game_id away_team   home_team   season season_type
-0  09:50  NaN         0.0         0.0  FRITZKE,DANIELLE missed 3-pt. jump shot     1st  20190208_pfog  Manitoba  Lethbridge  2018-19           p
-1  09:50  NaN         0.0         0.0        ZAROWNY,JESSICA offensive rebound     1st  20190208_pfog  Manitoba  Lethbridge  2018-19           p
-2  09:39  NaN         0.0         0.0             BOSCH,KACIE missed jump shot     1st  20190208_pfog  Manitoba  Lethbridge  2018-19           p
-3  09:39  NaN         0.0         0.0            BOSCH,KACIE offensive rebound     1st  20190208_pfog  Manitoba  Lethbridge  2018-19           p
-4  09:26  NaN         0.0         0.0           FOMINA,ASNATE missed jump shot     1st  20190208_pfog  Manitoba  Lethbridge  2018-19           p
+[5 rows x 14 columns]
 ```

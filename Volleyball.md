@@ -2,8 +2,6 @@
 
 The `usportspy` package includes functions to retrieve volleyball-related data, such as schedules, team box scores, player box scores, and play-by-play data.
 
-## Functions
-
 ### `volleyball_get_schedule`
 
 Fetches the volleyball schedule for the specified gender.
@@ -12,7 +10,7 @@ Fetches the volleyball schedule for the specified gender.
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the volleyball schedule. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
+- `pd.DataFrame`: A DataFrame containing the volleyball schedule. The columns of the returned DataFrame are: league, season, game_id, date, exhibition, conference, playoffs, championship, home_team, away_team, home_score, away_score, game_link.
 
 #### Example:
 ```python
@@ -28,25 +26,25 @@ print(female_schedule.head())
 ```
 Expected output:
 ```
-      date       away  away_score             home  home_score  ... conference division exhibition postseason    season
-0  Wed. 21  Nipissing         3.0         Waterloo         2.0  ...          0        0          0          1  2023-24p
-1  Thu. 22   Manitoba         3.0          Alberta         2.0  ...          0        0          0          1  2023-24p
-2  Thu. 22    Brandon         0.0  Trinity Western         3.0  ...          0        0          0          1  2023-24p
-3  Fri. 23        UNB         2.0            Laval         3.0  ...          0        0          0          1  2023-24p
-4  Fri. 23   Montreal         1.0       Sherbrooke         3.0  ...          0        0          0          1  2023-24p
+   league   season        game_id        date  exhibition  ...   home_team  away_team  home_score away_score                                          game_link
+0  mvball  2009-10            NaN  2009-10-02        True  ...      queens       york           3          1                                                NaN
+1  mvball  2009-10            NaN  2009-10-03        True  ...  sherbrooke       york           2          3                                                NaN
+2  mvball  2009-10            NaN  2009-10-16        True  ...        york     seneca           4          0                                                NaN
+3  mvball  2009-10            NaN  2009-10-17        True  ...        york     humber           4          0                                                NaN
+4  mvball  2009-10  20091023_ju03  2009-10-23       False  ...     alberta    calgary           3          1  https://en.usports.ca/sports/mvball/2009-10/bo...
 
-[5 rows x 14 columns]
+[5 rows x 13 columns]
+   league   season        game_id        date  exhibition  ...  home_team  away_team  home_score away_score                                          game_link
+0  wvball  2009-10            NaN  2009-10-09        True  ...     guelph       york           3          1                                                NaN
+1  wvball  2009-10            NaN  2009-10-11        True  ...    ryerson       york           1          3                                                NaN
+2  wvball  2009-10  20091016_2ibt  2009-10-16       False  ...    western    laurier           3          0  https://en.usports.ca/sports/wvball/2009-10/bo...
+3  wvball  2009-10  20091023_yolp  2009-10-23       False  ...    alberta    calgary           3          1  https://en.usports.ca/sports/wvball/2009-10/bo...
+4  wvball  2009-10  20091023_8fmb  2009-10-23       False  ...     regina   manitoba           0          3  https://en.usports.ca/sports/wvball/2009-10/bo...
 
-
-      date             away  away_score          home  home_score        status  ... box_scores conference division  exhibition  postseason   season
-0  Sat. 28              UNB         NaN        Acadia         NaN   7:00 PM ADT  ...        NaN          0        0           1           0  2024-25
-1  Fri. 18          Alberta         NaN           UFV         NaN  12:00 PM PDT  ...        NaN          1        0           0           0  2024-25
-2  Fri. 18           Regina         NaN  Saskatchewan         NaN   6:00 PM CDT  ...        NaN          1        0           0           0  2024-25
-3  Fri. 18  Trinity Western         NaN       MacEwan         NaN   5:00 PM MDT  ...        NaN          1        0           0           0  2024-25
-4  Fri. 18         Manitoba         NaN       Calgary         NaN   6:00 PM MDT  ...        NaN          1        0           0           0  2024-25
-
-[5 rows x 14 columns]
+[5 rows x 13 columns]
 ```
+
+---
 
 ### `volleyball_get_team_box_score`
 
@@ -54,10 +52,10 @@ Fetches the team box score data for volleyball teams over specified seasons.
 
 #### Parameters:
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
-- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: set, k, e, ta, pct, team_name, game_id, date_time, points, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: set, kills, errors, total_attacks, attack_efficiency, team, date, sport, link, game_id, season, path.
 
 #### Example:
 ```python
@@ -73,21 +71,23 @@ print(female_team_box_score.head())
 ```
 Expected output:
 ```
-   set   k  e  ta    pct team_name        game_id              date_time  points   season season_type
-0    1   8  1  14  0.500   Brandon  20200220_io53  2/20/2020  at 7:00 PM      25  2019-20           p
-1    2  13  3  23  0.435   Brandon  20200220_io53  2/20/2020  at 7:00 PM      25  2019-20           p
-2    3  11  1  21  0.476   Brandon  20200220_io53  2/20/2020  at 7:00 PM      25  2019-20           p
-3    1   9  8  25  0.040   Calgary  20200220_io53  2/20/2020  at 7:00 PM      20  2019-20           p
-4    2   9  3  18  0.333   Calgary  20200220_io53  2/20/2020  at 7:00 PM      17  2019-20           p
+   set  kills  errors  total_attacks  attack_efficiency          team        date   sport                                               link        game_id   season path
+0  1.0   13.0     3.0           24.0              0.417  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+1  2.0   14.0     5.0           29.0              0.310  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+2  3.0    9.0     8.0           29.0              0.034  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+3  4.0   13.0     7.0           29.0              0.207  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+4  1.0    9.0     7.0           25.0              0.080       Calgary  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+   set  kills  errors  total_attacks  attack_efficiency  set_clean  ...        date   sport                                               link        game_id   season path
+0    1     15       5             32              0.312        1.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+1    2     10       6             27              0.148        2.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+2    3     14       4             35              0.286        3.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+3    1      5       4             29              0.034        1.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+4    2      5      12             28             -0.250        2.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
 
-
-   set   k  e  ta    pct     team_name        game_id              date_time  points   season season_type
-0    1  14  5  41  0.220  Saint Mary's  20200220_296h  2/20/2020  at 7:00 PM      25  2019-20           p
-1    2  10  2  35  0.229  Saint Mary's  20200220_296h  2/20/2020  at 7:00 PM      25  2019-20           p
-2    3  11  8  50  0.060  Saint Mary's  20200220_296h  2/20/2020  at 7:00 PM      24  2019-20           p
-3    4  12  4  34  0.235  Saint Mary's  20200220_296h  2/20/2020  at 7:00 PM      25  2019-20           p
-4    1  10  7  38  0.079        Acadia  20200220_296h  2/20/2020  at 7:00 PM      18  2019-20           p
+[5 rows x 13 columns]
 ```
+
+---
 
 ### `volleyball_get_player_box_score`
 
@@ -95,10 +95,10 @@ Fetches the player box score data for volleyball players over specified seasons.
 
 #### Parameters:
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
-- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: player_number, player, sp, k, e, ta, k_percentage, a, sa, se, re, digs, bs, ba, be, bhe, pts, team_name, player_links, game_id, date_time, start, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: jersey, player, sets_played, kills, errors, total_attacks, attack_efficiency, assists, service_aces, service_errors, receive_errors, digs, block_stuffs, block_assists, block_errors, ball_handling_errors, points, team, starter_status, player_links, team_status, date, sport, link, game_id, season, path.
 
 #### Example:
 ```python
@@ -114,25 +114,25 @@ print(female_player_box_score.head())
 ```
 Expected output:
 ```
-  player_number           player sp  k  e  ...        game_id             date_time  start   season  season_type
-0             4      Tomas Sorra  3  2  0  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
-1             7  Hamish Hazelden  3  4  7  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
-2            12      Mac McNicol  3  6  3  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
-3            13  Mitchell Higgin  3  5  0  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
-4            14       Liam Kuppe  3  6  2  ...  20200220_io53  2/20/2020 at 7:00 PM   True  2019-20            p
+  jersey          player  sets_played  kills  errors  total_attacks  ...        date   sport                                               link        game_id   season  path
+0      3     Max Heppell          3.0    2.0     1.0            5.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+1      4   Noah Campbell          4.0   13.0     4.0           25.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+2      6  Cam Vanderveen          4.0    9.0     8.0           28.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+3      7  Jakob Hamilton          3.0    0.0     0.0            0.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+4      8  Morgan Nichols          4.0    0.0     1.0            2.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
 
-[5 rows x 24 columns]
+[5 rows x 27 columns]
+  jersey             player  sets_played  kills  errors  total_attacks  ...        date   sport                                               link        game_id   season  path
+0      1         Caitlin Le            3      0       0              0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+1      3      Alexa Shoults            3      0       0              1  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+2      4        Rayvn Weibe            3      8       3             23  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+3      5  Danielle Larocque            3      5       0             12  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+4      6    Shayne Nicholes            2      0       1              1  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
 
-
-  player_number            player sp   k  e  ...        game_id             date_time  start   season  season_type
-0             1    Peyton DeWolfe  4  11  6  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
-1             4       Hannah Helm  4   7  2  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
-2             7     Emilie Albert  3   0  0  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
-3             8  Taylor Collombin  4   3  5  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
-4             9     Jamie Crocket  4   1  1  ...  20200220_296h  2/20/2020 at 7:00 PM   True  2019-20            p
-
-[5 rows x 24 columns]
+[5 rows x 27 columns]
 ```
+
+---
 
 ### `volleyball_get_pbp`
 
@@ -140,10 +140,10 @@ Fetches the play-by-play (PBP) data for volleyball games over specified seasons.
 
 #### Parameters:
 - `gender` (str): Specifies the gender of the teams. Must be either `"m"` or `"w"`.
-- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned. 
+- `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: event, home, away, score, set, game_id, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: set, away_score, home_score, server, player, event, assist, point_by_error, block_player_one, block_player_two, block_player_three, team_point, desc, date, sport, link, game_id, season, path.
 
 #### Example:
 ```python
@@ -159,19 +159,20 @@ print(female_pbp.head())
 ```
 Expected output:
 ```
-                                               event  home away score  set        game_id   season season_type
-0  BRNM starters: Mason Metcalf; Reece Dixon; Cha...  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
-1  CGY starters: Tomas Sorra; Hamish Hazelden; Li...  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
-2                          CGY subs: Bradley Noskey.  BRNM  CGY   NaN    1  20200220_io53  2019-20           p
-3          [Robin Baghdady] Service error. Point CGY  BRNM  CGY   1-0    1  20200220_io53  2019-20           p
-4  [Mitchell Higgin] Service ace (Max Brook). Poi...  BRNM  CGY   2-0    1  20200220_io53  2019-20           p
+   set  away_score  home_score          server      player         event  ...        date   sport                                               link        game_id   season path
+0    1         NaN         NaN             NaN         NaN           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+1    1         NaN         NaN             NaN         NaN           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+2    1         NaN         NaN             NaN         NaN           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+3    1         1.0         0.0  Jakob Hamilton  Liam Kuppe           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+4    1         2.0         0.0  Jakob Hamilton         NaN  Service ace   ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
 
+[5 rows x 19 columns]
+   set  away_score  home_score           server               player event  ...        date   sport                                               link        game_id   season path
+0    1         NaN         NaN              NaN                  NaN   NaN  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+1    1         NaN         NaN              NaN                  NaN   NaN  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+2    1         1.0         0.0  Margaret Henley   Danielle Larocque   Kill  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+3    1         2.0         0.0      Rayvn Weibe      Nicole Ashauer   Kill  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+4    1         2.0         1.0      Rayvn Weibe  Cecilie Dumaresque   Kill  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
 
-                                               event      home    away score  set        game_id   season season_type
-0  SAINT MA starters: Megan Bruhm; Emilla Conlon;...  SAINT MA  ACADIA   NaN    1  20200220_296h  2019-20           p
-1  ACADIA starters: Peyton DeWolfe; Hannah Helm; ...  SAINT MA  ACADIA   NaN    1  20200220_296h  2019-20           p
-2  [Peyton DeWolfe] Attack error by Taylor Collom...  SAINT MA  ACADIA   0-1    1  20200220_296h  2019-20           p
-3        [Bethany Smith] Service error. Point ACADIA  SAINT MA  ACADIA   1-1    1  20200220_296h  2019-20           p
-4     [Hannah Helm] Service ace (Team). Point ACADIA  SAINT MA  ACADIA   2-1    1  20200220_296h  2019-20           p
+[5 rows x 19 columns]
 ```
-

@@ -2,8 +2,6 @@
 
 The `usportspy` package provides functions to retrieve Football-related data, including game schedules, team and player statistics, and more. Currently, only Men's Football data is available.
 
-## Functions
-
 ### `fb_get_schedule`
 
 Fetches the Football schedule based on gender.
@@ -12,7 +10,7 @@ Fetches the Football schedule based on gender.
 - `gender` (str): Must be `"m"` or `"w"`. Note that only Men's data is currently available.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: date, away, away_score, home, home_score, status, notes, month, box_scores, conference, division, exhibition, postseason, and season.
+- `pd.DataFrame`: A DataFrame containing the Football schedule. The columns of the returned DataFrame are: league, season, game_id, date, exhibition, conference, playoffs, championship, home_team, away_team, home_score, away_score, game_link.
 
 #### Example:
 ```python
@@ -24,15 +22,17 @@ print(schedule_male.head())
 ```
 Expected output:
 ```
-      date        away  away_score           home  home_score        status  ...                                         box_scores conference division  exhibition  postseason    season
-0   Sat. 2      RSEQ 4         NaN        RSEQ #1         NaN  12:00 PM EDT  ...                                                NaN          0        0           1           1  2024-25p
-1   Sat. 2      RSEQ 3         NaN        RSEQ #2         NaN   3:00 PM EDT  ...                                                NaN          0        0           1           1  2024-25p
-2   Sat. 9  SF Winners         NaN    Higher seed         NaN   1:00 PM EST  ...                                                NaN          0        0           0           0  2024-25p
-3  Sat. 11   Team West        16.0      Team East         1.0         Final  ...  https://en.usports.ca/sports/fball/2024-25/box...          0        0           1           0   2024-25
-4  Sat. 17        StFX         NaN  Mount Allison         NaN   2:00 PM ADT  ...                                                NaN          0        0           1           0   2024-25
+  league   season        game_id        date  exhibition  ...     home_team    away_team  home_score away_score                                          game_link
+0  fball  2009-10  20090829_5s7o  2009-08-29       False  ...           ubc  simonfraser           1          0  https://en.usports.ca/sports/fball/2009-10/box...
+1  fball  2009-10  20090903_i7gc  2009-09-03       False  ...      montreal       mcgill          66         14  https://en.usports.ca/sports/fball/2009-10/box...
+2  fball  2009-10  20090904_w209  2009-09-04       False  ...       alberta          ubc          24         25  https://en.usports.ca/sports/fball/2009-10/box...
+3  fball  2009-10  20090904_veg9  2009-09-04       False  ...    sherbrooke      bishops          25         20  https://en.usports.ca/sports/fball/2009-10/box...
+4  fball  2009-10  20090904_apij  2009-09-04       False  ...  saskatchewan      calgary          20         20  https://en.usports.ca/sports/fball/2009-10/box...
 
-[5 rows x 14 columns]
+[5 rows x 13 columns]
 ```
+
+---
 
 ### `fb_get_returns`
 
@@ -43,7 +43,7 @@ Fetches the Football returns data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football returns data. The columns of the returned DataFrame are: player, punting_returns_no, punting_returns_yds, punting_returns_avg, punting_returns_lg, punting_returns_td, kickoff_returns_no, kickoff_returns_yds, kickoff_returns_avg, kickoff_returns_lg, kickoff_returns_td, interception_returns_no, interception_returns_yds, interception_returns_avg, interception_returns_lg, interception_returns_td, team, game_id, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the Football returns data. The columns of the returned DataFrame are: player, team, team_status, return_type, number, yards, average, longest, touchdowns, player_links, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -55,16 +55,17 @@ print(returns_data.head())
 ```
 Expected output:
 ```
-            player  punting_returns_no  punting_returns_yds  punting_returns_avg  punting_returns_lg  ...  interception_returns_td       team        game_id   season  season_type
-0      Tyrell Ford                 4.0                 49.0                 12.3                39.0  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
-1     Brandon Metz                 2.0                  6.0                  3.0                 6.0  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
-2     Kalem Beaver                 1.0                  8.0                  8.0                 8.0  ...                      NaN    Ottawa   20191026_u0mq  2019-20            p
-3  Tyler Ternowski                 NaN                  NaN                  NaN                 NaN  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
-4  Jacob Beukeboom                 NaN                  NaN                  NaN                 NaN  ...                      NaN  Waterloo   20191026_u0mq  2019-20            p
+            player          team team_status      return_type  number  ...        date  sport                                               link        game_id   season
+0  Alexander-Amour  Saint Mary's        away  kickoff_returns       1  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+1  Shedler Fervius  Saint Mary's        away  kickoff_returns       1  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+2    Zacchary Kuhn          StFX        home  kickoff_returns       2  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+3     Isaac Fagnan          StFX        home  kickoff_returns       2  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+4  Shedler Fervius  Saint Mary's        away     punt_returns       5  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
 
-[5 rows x 20 columns]
+[5 rows x 15 columns]
 ```
 
+---
 
 ### `fb_get_offence`
 
@@ -75,7 +76,7 @@ Fetches the Football offence data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football offence data. The columns of the returned DataFrame are: player, c_a, passing_yds, passing_lg, passing_td, passing_int, rtg, rushing_att, rushing_yds, rushing_avg, rushing_lg, rushing_td, receiving_no, receiving_yds, receiving_avg, receiving_lg, receiving_td, fumble_no, fumble_lost, team, game_id, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the Football offence data. The columns of the returned DataFrame are: player, team, team_status, passing_completions, passing_attempts, passing_yards, passing_longest, passing_touchdowns, passing_interceptions, passing_rtg, rushing_attempts, rushing_yards, rushing_average, rushing_longest, rushing_touchdowns, receiving_receptions, receiving_yards, receiving_average, receiving_longest, receiving_touchdowns, fumble_number, fumbles_lost, player_links, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -87,15 +88,17 @@ print(offence_data.head())
 ```
 Expected output:
 ```
-           player    c_a  passing_yds  passing_lg  passing_td  passing_int  rtg  rushing_att  ...  receiving_lg  receiving_td  fumble_no  fumble_lost       team        game_id   season  season_type
-0        Tre Ford  16-24        225.0        45.0         2.0          1.0  NaN         15.0  ...           NaN           NaN        1.0          0.0  Waterloo   20191026_u0mq  2019-20            p
-1  Mitchell Baker    1-1          7.0         7.0         0.0          0.0  NaN          2.0  ...           NaN           NaN        2.0          0.0  Waterloo   20191026_u0mq  2019-20            p
-2     Matt Mahler  21-35        286.0        37.0         1.0          2.0  NaN          3.0  ...           NaN           NaN        1.0          0.0    Ottawa   20191026_u0mq  2019-20            p
-3   Dion Pellerin    NaN          NaN         NaN         NaN          NaN  NaN         13.0  ...           NaN           NaN        NaN          NaN  Waterloo   20191026_u0mq  2019-20            p
-4     Nicklas Sua    NaN          NaN         NaN         NaN          NaN  NaN          6.0  ...           NaN           NaN        NaN          NaN  Waterloo   20191026_u0mq  2019-20            p
+          player          team team_status  passing_completions  passing_attempts  ...        date  sport                                               link        game_id   season
+0      Josh Shim  Saint Mary's        away                 15.0              16.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+1  Avery Clayton  Saint Mary's        away                 11.0              15.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+2       Zee Rana  Saint Mary's        away                  2.0               5.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+3      JJ Stairs  Saint Mary's        away                  0.0               1.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+4  Bailey Wasdal          StFX        home                  6.0               8.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
 
-[5 rows x 23 columns]
+[5 rows x 28 columns]
 ```
+
+---
 
 ### `fb_get_defence`
 
@@ -106,8 +109,7 @@ Fetches the Football defence data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football defence data. The columns of the returned DataFrame are: number, player, solo, ast, total, sacks, sacks_yds, tfl, tfl_yds, ff, fr, fr_yds, int, int_yds, br_up, blks, qbh, team, game_id, season, and season_type.
-
+- `pd.DataFrame`: A DataFrame containing the Football defence data. The columns of the returned DataFrame are: number, player, solo, sack_assists, total, sacks, sack_yards, tackles_for_loss, tackles_for_loss_yards, forced_fumbles, fumble_recovery, fumble_recovery_yards_gained, interceptions, interception_yards_gained, passes_broken_up, blocked_kicks, quarterback_hurries, team, player_links, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -119,14 +121,17 @@ print(defence_data.head())
 ```
 Expected output:
 ```
-  number           player  solo  ast  total  sacks  sacks_yds  tfl  tfl_yds  ff  fr  fr_yds  int  int_yds  br_up  blks  qbh      team        game_id   season season_type
-0      1  D. Jupiter-Dean     5    2    6.0    0.0        0.0  0.0        0   0   0       0    1        0      0     0    0  Waterloo  20191026_u0mq  2019-20           p
-1     30      Tyrell Ford     3    3    4.5    0.0        0.0  0.0        0   0   0       0    0        0      1     0    0  Waterloo  20191026_u0mq  2019-20           p
-2      8     Jethro Oleko     4    0    4.0    0.0        0.0  0.0        0   0   0       0    0        0      0     0    0  Waterloo  20191026_u0mq  2019-20           p
-3     46      Kurtis Gray     3    1    3.5    2.0        9.0  2.0        9   0   0       0    1       75      1     0    0  Waterloo  20191026_u0mq  2019-20           p
-4     99     Joshua Brown     3    1    3.5    0.0        0.0  0.0        0   0   0       0    0        0      1     0    0  Waterloo  20191026_u0mq  2019-20           p
+  number            player  solo  sack_assists  total  ...        date  sport                                               link        game_id   season
+0     47     Brandon Kohls     4             2    5.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+1     99  Adrien Grant Jr.     2             5    4.5  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+2     24      Dustin Magee     4             0    4.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+3      6     Jean-Loescher     3             1    3.5  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+4     29     Adrian Greene     3             0    3.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+
+[5 rows x 24 columns]
 ```
 
+---
 
 ### `fb_get_kicking`
 
@@ -137,7 +142,7 @@ Fetches the Football kicking data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football kicking data. The columns of the returned DataFrame are: player, punting_no, punting_yds, punting_avg, punting_lg, punting_tb, in_20, kicking_fga, kicking_fgm, kicking_lg, kicking_xpa, kicking_xpm, kicking_rg, kicking_pts, kickoffs_no, kickoffs_yds, kickoffs_avg, kickoffs_tb, kickoffs_ob, team, game_id, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the Football kicking data. The columns of the returned DataFrame are: player, team, team_status, action_type, field_goals_made, field_goals_attempted, longest, extra_points_made, extra_points_attempted, return_yards, points, number, yards, average, touchbacks, inside_20, out_of_bounds, player_links, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -149,16 +154,17 @@ print(kicking_data.head())
 ```
 Expected output:
 ```
-            player  punting_no  punting_yds  punting_avg  punting_lg  punting_tb  in_20  ...  kickoffs_avg  kickoffs_tb  kickoffs_ob       team        game_id   season  season_type
-0    J. Zlatinszky         4.0        134.0         33.5        55.0         0.0    1.0  ...          54.4          0.0          1.0  Waterloo   20191026_u0mq  2019-20            p
-1    Loic Legendre         6.0        217.0         36.2        45.0         0.0    0.0  ...           NaN          NaN          NaN    Ottawa   20191026_u0mq  2019-20            p
-2    Campbell Fair         NaN          NaN          NaN         NaN         NaN    NaN  ...          31.3          0.0          0.0    Ottawa   20191026_u0mq  2019-20            p
-3  Vincent Plouffe        10.0        421.0         42.1        77.0         0.0    1.0  ...          60.3          0.0          0.0  Carleton   20191026_1yum  2019-20            p
-4      Eric Stranz        11.0        424.0         38.5        50.0         1.0    1.0  ...          57.3          0.0          0.0    Guelph   20191026_1yum  2019-20            p
+        player          team team_status action_type  field_goals_made  ...        date  sport                                               link        game_id   season
+0   Brian Hope  Saint Mary's        away     kicking               2.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+1  William Fay          StFX        home     kicking               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+2   Brian Hope  Saint Mary's        away    kickoffs               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+3  William Fay          StFX        home    kickoffs               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+4   Brian Hope  Saint Mary's        away     punting               NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
 
 [5 rows x 23 columns]
 ```
 
+---
 
 ### `fb_get_pbp`
 
@@ -169,7 +175,7 @@ Fetches the Football play-by-play data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football play-by-play data. The columns of the returned DataFrame are: downs, event, quarter, game_id, away_team, home_team, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the Football play-by-play data. The columns of the returned DataFrame are: down, drive_start, yards_for_next_down, yardline, side_of_field, description, quarter, team, drive_id, kick, kickoff, punt, pass_complete, pass_incomplete, rush, sack, fumble, fumble_forced, touchdown, timeout, penalty, intercepted, fumble_recovered, rouge_point, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -181,14 +187,17 @@ print(pbp_data.head())
 ```
 Expected output:
 ```
-                 downs                                              event quarter        game_id away_team home_team   season season_type
-0  1st and 10 at WAT45  Ottawa won coin toss, Ottawa defers, Waterloo ...       1  20191026_u0mq  Waterloo    Ottawa  2019-20           p
-1  1st and 10 at WAT45                                 OTT ball on OTT45.       1  20191026_u0mq  Waterloo    Ottawa  2019-20           p
-2                  NaN  Campbell Fair kickoff 47 yards to the WAT18, T...       1  20191026_u0mq  Waterloo    Ottawa  2019-20           p
-3    Waterloo at 15:00                                  Waterloo at 15:00       1  20191026_u0mq  Waterloo    Ottawa  2019-20           p
-4  1st and 10 at WAT35  Tre Ford pass complete to G. Lam for 7 yards t...       1  20191026_u0mq  Waterloo    Ottawa  2019-20           p
+   down  drive_start yards_for_next_down yardline  side_of_field  ...        date  sport                                               link        game_id   season
+0   1.0          NaN                  10      SMU           45.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+1   1.0          NaN                  10      SMU           45.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+2   NaN          NaN                 NaN      NaN            NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+3   NaN        900.0                 NaN      NaN            NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+4   1.0        900.0                  10     STFX           21.0  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+
+[5 rows x 29 columns]
 ```
 
+---
 
 ### `fb_get_scoring_summaries`
 
@@ -199,7 +208,7 @@ Fetches the Football scoring summaries for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football scoring summaries. The columns of the returned DataFrame are: prd, time, scoring_summary, away_score, home_score, away_team, home_team, game_id, season, and season_type.
+- `pd.DataFrame`: A DataFrame containing the Football scoring summaries. The columns of the returned DataFrame are: prd, time, team, player, yards, play_type, extra_points, passer, away_score, home_score, date, sport, link, game_id, season.
 
 #### Example:
 ```python
@@ -211,13 +220,18 @@ print(scoring_summaries.head())
 ```
 Expected output:
 ```
-  prd   time                                    scoring_summary  away_score  home_score away_team home_team        game_id   season season_type
-0   1  11:19  Waterloo - Tre Ford 7 yd run. (J. Zlatinszky k...           7           0  Waterloo    Ottawa  20191026_u0mq  2019-20           p
-1   2  10:07  Waterloo - D. Pellerin 5 yd run. (J. Zlatinszk...          14           0  Waterloo    Ottawa  20191026_u0mq  2019-20           p
-2   2  05:49  Ottawa - Campbell Fair 28 yd field goal. Drive...          14           3  Waterloo    Ottawa  20191026_u0mq  2019-20           p
-3   2  02:19  Ottawa - J. Britton-Bail 3 yd run. (Campbell F...          14          10  Waterloo    Ottawa  20191026_u0mq  2019-20           p
-4   2  00:17  Ottawa - Campbell Fair 26 yd field goal. Drive...          14          13  Waterloo    Ottawa  20191026_u0mq  2019-20           p
+   prd  time          team                              player  yards  ...        date  sport                                               link        game_id   season
+0  1.0   555  Saint Mary's                          Brian Hope  27 yd  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+1  1.0   299  Saint Mary's                          Brian Hope    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+2  2.0   865  Saint Mary's  Brian Hope field goal attempt from    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+3  2.0    14  Saint Mary's  Brian Hope field goal attempt from    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+4  3.0   635  Saint Mary's  Brian Hope field goal attempt from    NaN  ...  2019-08-17  fball  https://en.usports.ca/sports/fball/2019-20/box...  20190817_07mt  2019-20
+
+[5 rows x 15 columns]
 ```
+
+---
+
 ### `fb_get_drive_summaries`
 
 Fetches the Football drive summaries for specified seasons.
@@ -227,7 +241,7 @@ Fetches the Football drive summaries for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football drive summaries. The columns of the returned DataFrame are: team, quarter, start possessions,  began,  plays,  yards, result, drive_id, date and sport.
+- `pd.DataFrame`: A DataFrame containing the Football drive summaries.
 
 #### Example:
 ```python
@@ -239,14 +253,17 @@ print(drive_summaries.head())
 ```
 Expected output:
 ```
-       team quarter     start possessions  began  plays  yards result  drive_id        date  sport                                               link        game_id   season                                               path
-0  Bishop's       1  15:00:00    01:22:00  BIS32      3     -4  DOWNS         1  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
-1    Acadia       1  13:38:00    01:28:00  BIS28      3      2     FG         2  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
-2  Bishop's       1  12:10:00    00:57:00  BIS35      2     -3   PUNT         3  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
-3    Acadia       1  11:13:00    01:39:00  ACA53      4     17  DOWNS         4  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
-4  Bishop's       1  09:34:00    02:01:00  BIS40      4     18   PUNT         5  2019-11-09  fball  https://en.usports.ca/sports/fball/2019-20p/bo...  20191109_s0sm  2019-20  data/fball_drive_summaries/fball_drive_summari...
-
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 1, in <module>
+ImportError: cannot import name 'fb_get_drive_summaries' from 'usportspy' (/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/__init__.py)
 ```
+
+---
+
 ### `fb_get_team`
 
 Fetches the Football team data for specified seasons.
@@ -256,11 +273,11 @@ Fetches the Football team data for specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the Football team data. The columns of the returned DataFrame are: team, first_downs, passing, rushing, penalty, total_offense, total_offensive_plays, average_gain_per_play, net_yards_passing, completions, attempts, net_yards_per_pass_play, number_of_sacked, yards_lost_from_sacked, had_intercepted, net_yards_rushing, rushing_attempts, average_gain_per_rush, number_of_punts, yards_punted, average, total_return_yards, number_of_punt_returns, yards_from_punt_returns, number_of_kickoff_returns, yards_from_kickoff_returns, number_of_interception_returns, yards_from_interception_returns, number_of_penalties, yards_from_penalties, fumbles_number, fumbles_lost, number_of_sacks, yards_lost_from_sacks, number_of_interceptions, yards_from_interceptions, time_of_possession, date, sport, link, game_id, season and path.
+- `pd.DataFrame`: A DataFrame containing the Football team data.
 
 #### Example:
 ```python
-from usportspy import fb_get_pbp
+from usportspy import fb_get_team
 
 # Get team data for male Football for seasons 2019 and 2021
 team_data = fb_get_team("m", [2019, 2021])
@@ -268,10 +285,11 @@ print(team_data.head())
 ```
 Expected output:
 ```
-            team  first_downs  passing  ...        game_id   season                                    path
-0       Bishop's            9        7  ...  20191109_s0sm  2019-20  data/fball_team/fball_team_2019-20.csv
-1         Acadia           26       12  ...  20191109_s0sm  2019-20  data/fball_team/fball_team_2019-20.csv
-2        Alberta           23       14  ...  20191102_65am  2019-20  data/fball_team/fball_team_2019-20.csv
-3   Saskatchewan           26       17  ...  20191102_65am  2019-20  data/fball_team/fball_team_2019-20.csv
-4  Mount Allison           16        9  ...  20191102_k2tw  2019-20  data/fball_team/fball_team_2019-20.csv
+ERROR:
+Traceback (most recent call last):
+  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
+    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<docgen>", line 1, in <module>
+ImportError: cannot import name 'fb_get_team' from 'usportspy' (/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/__init__.py)
 ```
