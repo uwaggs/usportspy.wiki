@@ -53,7 +53,7 @@ Fetches the team box score data for basketball teams over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the team box scores.
+- `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: `team`, `field_goals_made`, `field_goals_attempted`, `field_goal_percent`, `three_pointers_made`, `three_pointers_attempted`, `three_point_percentage`, `free_throws_made`, `free_throws_attempted`, `free_throw_percent`, `rebounds`, `assists`, `turnovers`, `points_off_turnovers`, `second_chance_points`, `points_in_the_paint`, `fastbreak_points`, `bench_points`, `largest_lead`, `time_of_largest_lead`, `ties`, `lead_changes`, `team_links`, `team_status`, `date`, `sport`, `link`, `game_id`, `season`.
 
 #### Example:
 ```python
@@ -69,20 +69,22 @@ print(female_team_box_score.head())
 ```
 Expected output:
 ```
-ERROR:
-Traceback (most recent call last):
-  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
-    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 4, in <module>
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/basketball.py", line 33, in basketball_get_team_box_score
-    h.validate_season(f"{prefix}_team_box", seasons)
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
-    a_seasons = available_seasons(tag)
-                ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
-    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
-Exception: Failed to retrieve release data: 403 rate limit exceeded
+          team  field_goals_made  field_goals_attempted  field_goal_percent  ...  sport                                               link        game_id   season
+0  Mississippi                40                     69               0.580  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+1       McGill                18                     63               0.286  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+2      OleMiss                33                     65               0.508  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180806_awdh  2018-19
+3    Concordia                28                     62               0.452  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180806_awdh  2018-19
+4   Cincinnati                25                     58               0.431  ...   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180807_pse7  2018-19
+
+[5 rows x 29 columns]
+                     team  field_goals_made  field_goals_attempted  field_goal_percent  ...  sport                                               link        game_id   season
+0  PeoplesRepofChinaUnder                32                     70               0.457  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+1                     UBC                25                     54               0.463  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+2                  Algoma                20                     49               0.408  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180920_g0rt  2018-19
+3                Lakehead                35                     88               0.398  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180920_g0rt  2018-19
+4                  Algoma                17                     54               0.315  ...   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180921_udlr  2018-19
+
+[5 rows x 29 columns]
 ```
 
 ---
@@ -96,7 +98,7 @@ Fetches the player box score data for basketball players over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores.
+- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: `period`, `team`, `team_status`, `role`, `jersey_number`, `name`, `minutes_played`, `field_goals_made`, `field_goals_attempted`, `three_pointers_made`, `three_pointers_attempted`, `free_throws_made`, `free_throws_attempted`, `offensive_rebounds`, `defensive_rebounds`, `total_rebounds`, `assists`, `steals`, `blocks`, `turnovers`, `personal_fouls`, `points`, `player_links`, `date`, `sport`, `link`, `game_id`, `season`.
 
 #### Example:
 ```python
@@ -112,20 +114,22 @@ print(female_player_box_score.head())
 ```
 Expected output:
 ```
-ERROR:
-Traceback (most recent call last):
-  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
-    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 4, in <module>
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/basketball.py", line 61, in basketball_get_player_box_score
-    h.validate_season(f"{prefix}_player_box", seasons)
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
-    a_seasons = available_seasons(tag)
-                ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
-    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
-Exception: Failed to retrieve release data: 403 rate limit exceeded
+    period         team team_status     role  jersey_number  ...        date  sport                                               link        game_id   season
+0  1st Qtr  Mississippi        away  STARTER            0.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+1  1st Qtr  Mississippi        away  STARTER            2.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+2  1st Qtr  Mississippi        away  STARTER            3.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+3  1st Qtr  Mississippi        away  STARTER            4.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+4  1st Qtr  Mississippi        away  STARTER           12.0  ...  2018-08-05   mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+
+[5 rows x 28 columns]
+    period                    team team_status     role  jersey_number  ...        date  sport                                               link        game_id   season
+0  1st Qtr  PeoplesRepofChinaUnder        away  STARTER           12.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+1  1st Qtr  PeoplesRepofChinaUnder        away  STARTER           15.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+2  1st Qtr  PeoplesRepofChinaUnder        away  STARTER           16.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+3  1st Qtr  PeoplesRepofChinaUnder        away  STARTER            7.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+4  1st Qtr  PeoplesRepofChinaUnder        away  STARTER            8.0  ...  2018-09-06   wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+
+[5 rows x 28 columns]
 ```
 
 ---
@@ -139,7 +143,7 @@ Fetches the play-by-play (PBP) data for basketball games over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data.
+- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: `quarter`, `team`, `team_status`, `time`, `away_score`, `home_score`, `last_name`, `first_name`, `action`, `date`, `sport`, `link`, `game_id`, `season`.
 
 #### Example:
 ```python
@@ -155,18 +159,20 @@ print(female_pbp.head())
 ```
 Expected output:
 ```
-ERROR:
-Traceback (most recent call last):
-  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
-    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 4, in <module>
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/basketball.py", line 89, in basketball_get_pbp
-    h.validate_season(f"{prefix}_pbp", seasons)
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
-    a_seasons = available_seasons(tag)
-                ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
-    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
-Exception: Failed to retrieve release data: 403 rate limit exceeded
+  quarter         team team_status   time  away_score  ...        date sport                                               link        game_id   season
+0       1  Mississippi        away  10:00         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+1       1       McGill        home  10:00         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+2       1       McGill        home  10:00         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+3       1  Mississippi        away  09:57         0.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+4       1  Mississippi        away  09:44         2.0  ...  2018-08-05  mbkb  https://en.usports.ca/sports/mbkb/2018-19/boxs...  20180805_5fk9  2018-19
+
+[5 rows x 14 columns]
+  quarter                    team team_status   time  away_score  ...        date sport                                               link        game_id   season
+0       1  PeoplesRepofChinaUnder        away  09:45         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+1       1                     UBC        home  09:45         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+2       1  PeoplesRepofChinaUnder        away  09:27         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+3       1                     UBC        home  09:27         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+4       1                     UBC        home  09:27         0.0  ...  2018-09-06  wbkb  https://en.usports.ca/sports/wbkb/2018-19/boxs...  20180906_1u5z  2018-19
+
+[5 rows x 14 columns]
 ```

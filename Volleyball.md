@@ -55,7 +55,7 @@ Fetches the team box score data for volleyball teams over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the team box scores.
+- `pd.DataFrame`: A DataFrame containing the team box scores. The columns of the returned DataFrame are: `set`, `kills`, `errors`, `total_attacks`, `attack_efficiency`, `team`, `date`, `sport`, `link`, `game_id`, `season`, `path`.
 
 #### Example:
 ```python
@@ -71,20 +71,20 @@ print(female_team_box_score.head())
 ```
 Expected output:
 ```
-ERROR:
-Traceback (most recent call last):
-  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
-    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 4, in <module>
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/volleyball.py", line 33, in volleyball_get_team_box_score
-    h.validate_season(f"{prefix}_team_box", seasons)
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
-    a_seasons = available_seasons(tag)
-                ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
-    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
-Exception: Failed to retrieve release data: 403 rate limit exceeded
+   set  kills  errors  total_attacks  attack_efficiency          team        date   sport                                               link        game_id   season path
+0  1.0   13.0     3.0           24.0              0.417  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+1  2.0   14.0     5.0           29.0              0.310  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+2  3.0    9.0     8.0           29.0              0.034  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+3  4.0   13.0     7.0           29.0              0.207  UBC Okanagan  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+4  1.0    9.0     7.0           25.0              0.080       Calgary  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+   set  kills  errors  total_attacks  attack_efficiency  set_clean  ...        date   sport                                               link        game_id   season path
+0    1     15       5             32              0.312        1.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+1    2     10       6             27              0.148        2.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+2    3     14       4             35              0.286        3.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+3    1      5       4             29              0.034        1.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+4    2      5      12             28             -0.250        2.0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+
+[5 rows x 13 columns]
 ```
 
 ---
@@ -98,7 +98,7 @@ Fetches the player box score data for volleyball players over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the player box scores.
+- `pd.DataFrame`: A DataFrame containing the player box scores. The columns of the returned DataFrame are: `jersey`, `player`, `sets_played`, `kills`, `errors`, `total_attacks`, `attack_efficiency`, `assists`, `service_aces`, `service_errors`, `receive_errors`, `digs`, `block_stuffs`, `block_assists`, `block_errors`, `ball_handling_errors`, `points`, `team`, `starter_status`, `player_links`, `team_status`, `date`, `sport`, `link`, `game_id`, `season`, `path`.
 
 #### Example:
 ```python
@@ -114,20 +114,22 @@ print(female_player_box_score.head())
 ```
 Expected output:
 ```
-ERROR:
-Traceback (most recent call last):
-  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
-    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 4, in <module>
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/volleyball.py", line 62, in volleyball_get_player_box_score
-    h.validate_season(f"{prefix}_player_box", seasons)
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
-    a_seasons = available_seasons(tag)
-                ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
-    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
-Exception: Failed to retrieve release data: 403 rate limit exceeded
+  jersey          player  sets_played  kills  errors  total_attacks  ...        date   sport                                               link        game_id   season  path
+0      3     Max Heppell          3.0    2.0     1.0            5.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+1      4   Noah Campbell          4.0   13.0     4.0           25.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+2      6  Cam Vanderveen          4.0    9.0     8.0           28.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+3      7  Jakob Hamilton          3.0    0.0     0.0            0.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+4      8  Morgan Nichols          4.0    0.0     1.0            2.0  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20   NaN
+
+[5 rows x 27 columns]
+  jersey             player  sets_played  kills  errors  total_attacks  ...        date   sport                                               link        game_id   season  path
+0      1         Caitlin Le            3      0       0              0  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+1      3      Alexa Shoults            3      0       0              1  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+2      4        Rayvn Weibe            3      8       3             23  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+3      5  Danielle Larocque            3      5       0             12  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+4      6    Shayne Nicholes            2      0       1              1  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20   NaN
+
+[5 rows x 27 columns]
 ```
 
 ---
@@ -141,7 +143,7 @@ Fetches the play-by-play (PBP) data for volleyball games over specified seasons.
 - `seasons` (list of int, optional): List of seasons (starting year) to filter by. If nothing is provided, data for all seasons will be returned.
 
 #### Returns:
-- `pd.DataFrame`: A DataFrame containing the play-by-play data.
+- `pd.DataFrame`: A DataFrame containing the play-by-play data. The columns of the returned DataFrame are: `set`, `away_score`, `home_score`, `server`, `player`, `event`, `assist`, `point_by_error`, `block_player_one`, `block_player_two`, `block_player_three`, `team_point`, `desc`, `date`, `sport`, `link`, `game_id`, `season`, `path`.
 
 #### Example:
 ```python
@@ -157,18 +159,20 @@ print(female_pbp.head())
 ```
 Expected output:
 ```
-ERROR:
-Traceback (most recent call last):
-  File "/Users/pierreaucoin/PycharmProjects/Test/main.py", line 48, in capture
-    exec(compile(code, "<docgen>", "exec"), {})  # noqa: S102
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<docgen>", line 4, in <module>
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/volleyball.py", line 90, in volleyball_get_pbp
-    h.validate_season("volleybal_pbp", seasons)
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 51, in validate_season
-    a_seasons = available_seasons(tag)
-                ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/pierreaucoin/PycharmProjects/Test/venv/lib/python3.11/site-packages/usportspy/helpers.py", line 47, in available_seasons
-    raise Exception(f"Failed to retrieve release data: {response.status_code} {response.reason}")
-Exception: Failed to retrieve release data: 403 rate limit exceeded
+   set  away_score  home_score          server      player         event  ...        date   sport                                               link        game_id   season path
+0    1         NaN         NaN             NaN         NaN           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+1    1         NaN         NaN             NaN         NaN           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+2    1         NaN         NaN             NaN         NaN           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+3    1         1.0         0.0  Jakob Hamilton  Liam Kuppe           NaN  ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+4    1         2.0         0.0  Jakob Hamilton         NaN  Service ace   ...  2019-09-26  mvball  https://en.usports.ca/sports/mvball/2019-20/bo...  20190926_137x  2019-20  NaN
+
+[5 rows x 19 columns]
+   set  away_score  home_score           server               player event  ...        date   sport                                               link        game_id   season path
+0    1         NaN         NaN              NaN                  NaN   NaN  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+1    1         NaN         NaN              NaN                  NaN   NaN  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+2    1         1.0         0.0  Margaret Henley   Danielle Larocque   Kill  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+3    1         2.0         0.0      Rayvn Weibe      Nicole Ashauer   Kill  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+4    1         2.0         1.0      Rayvn Weibe  Cecilie Dumaresque   Kill  ...  2019-09-20  wvball  https://en.usports.ca/sports/wvball/2019-20/bo...  20190920_73jc  2019-20  NaN
+
+[5 rows x 19 columns]
 ```
