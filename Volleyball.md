@@ -1,6 +1,6 @@
 # Volleyball Functions
 
-The `usportspy` package includes functions to retrieve volleyball-related data, such as schedules, team box scores, player box scores, and play-by-play data.
+The `usportspy` package includes functions to retrieve volleyball-related data, such as schedules, team box scores, player box scores, and play-by-play data. This package has regular season games from the 2009-10 season onwards and playoff data from the 2018-19 season onwards.
 
 ### `volleyball_get_schedule`
 
