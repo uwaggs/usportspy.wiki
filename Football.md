@@ -1,6 +1,6 @@
 # Football Module
 
-The `usportspy` package provides functions to retrieve Football-related data, including game schedules, team and player statistics, and more. Currently, only Men's Football data is available.
+The `usportspy` package provides functions to retrieve Football-related data, including game schedules, team and player statistics, and more. Currently, only Men's Football data is available. This package has regular season games from the 2009-10 season onwards and playoff data from the 2018-19 season onwards.
 
 ### `fb_get_schedule`
 
