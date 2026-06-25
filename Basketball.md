@@ -1,6 +1,6 @@
 # Basketball Functions
 
-The `usportspy` package provides various functions to retrieve basketball-related data, such as schedules, team box scores, player box scores, and play-by-play data.
+The `usportspy` package provides various functions to retrieve basketball-related data, such as schedules, team box scores, player box scores, and play-by-play data. This package has regular season games from the 2009-10 season onwards and playoff data from the 2018-19 season onwards.
 
 ### `basketball_get_schedule`
 
