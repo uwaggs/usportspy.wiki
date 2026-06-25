@@ -1,6 +1,6 @@
 # Ice Hockey Functions
 
-The `usportspy` package includes functions to retrieve ice hockey-related data, such as schedules, team box scores, player box scores, and play-by-play data. Note that only women's ice hockey data is currently available in U SPORTS.
+The `usportspy` package includes functions to retrieve ice hockey-related data, such as schedules, team box scores, player box scores, and play-by-play data. Both men's and women's ice hockey is available. This package has regular season games from the 2009-10 season onwards and playoff data from the 2018-19 season onwards.
 
 ### `ice_hockey_get_schedule`
 
